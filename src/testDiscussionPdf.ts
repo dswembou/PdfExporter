@@ -13,8 +13,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 
 import { JSDOM } from "jsdom";
-
-import createDOMPurify from "dompurify";
+import { createCanvasHtmlSanitizer } from "./htmlSanitizer.js";
 
 import {
   getDocument
@@ -56,26 +55,6 @@ if (!baseUrl || !token || !courseId) {
     "Canvas-configuratie ontbreekt."
   );
 }
-
-const sanitizeOptions = {
-
-  FORBID_TAGS: [
-    "script",
-    "iframe",
-    "object",
-    "embed",
-    "form",
-    "svg",
-    "math",
-    "link",
-    "style"
-  ],
-
-  FORBID_ATTR: [
-    "style",
-    "srcset"
-  ]
-};
 
 async function validateDiscussionPdf(
   bytes: Uint8Array,
@@ -366,19 +345,17 @@ async function main() {
     "\n--- Discussie-inhoud opschonen ---"
   );
 
-  const window = new JSDOM("").window;
-
-  const purify = createDOMPurify(window);
+  const htmlSanitizer = createCanvasHtmlSanitizer();
 
   try {
 
     const originalMessage =
       discussion.message ?? "";
 
-    const sanitizedMessage = purify.sanitize(
-      originalMessage,
-      sanitizeOptions
-    );
+    const sanitizedMessage =
+      htmlSanitizer.sanitizeBeforeEmbedding(
+        originalMessage
+      );
 
     console.log(
       `Oorspronkelijke HTML: ${originalMessage.length} tekens`
@@ -403,10 +380,10 @@ async function main() {
 
     // Na HTML-transformatie opnieuw sanitizen.
 
-    const safeMessage = purify.sanitize(
-      embeddedMessage,
-      sanitizeOptions
-    );
+    const safeMessage =
+      htmlSanitizer.sanitizeAfterEmbedding(
+        embeddedMessage
+      );
 
     const messageDom = new JSDOM(safeMessage);
 
@@ -685,7 +662,7 @@ console.log(
 
   } finally {
 
-    window.close();
+    htmlSanitizer.close();
   }
 }
 

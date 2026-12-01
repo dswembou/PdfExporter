@@ -1,9 +1,6 @@
 
 import assert from "node:assert/strict";
-
-import { JSDOM } from "jsdom";
-
-import createDOMPurify from "dompurify";
+import { createCanvasHtmlSanitizer } from "./htmlSanitizer.js";
 
 import type {
   CanvasDiscussion
@@ -58,9 +55,7 @@ function main() {
     "Discussion Renderer testen..."
   );
 
-  const window = new JSDOM("").window;
-
-  const purify = createDOMPurify(window);
+  const htmlSanitizer = createCanvasHtmlSanitizer();
 
   try {
 
@@ -70,27 +65,10 @@ function main() {
       "\n--- Test 1: HTML sanitizen ---"
     );
 
-    const safeMessage = purify.sanitize(
-      discussion.message ?? "",
-      {
-        FORBID_TAGS: [
-          "script",
-          "iframe",
-          "object",
-          "embed",
-          "form",
-          "svg",
-          "math",
-          "link",
-          "style"
-        ],
-
-        FORBID_ATTR: [
-          "style",
-          "srcset"
-        ]
-      }
-    );
+    const safeMessage =
+      htmlSanitizer.sanitizeBeforeEmbedding(
+        discussion.message ?? ""
+      );
 
     assert.ok(
       !safeMessage.includes("<link")
@@ -303,7 +281,7 @@ function main() {
 
   } finally {
 
-    window.close();
+    htmlSanitizer.close();
   }
 }
 

@@ -1,10 +1,9 @@
 
 import "dotenv/config";
 import { chromium } from "playwright";
-import { JSDOM } from "jsdom";
-import createDOMPurify from "dompurify";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
+import { createCanvasHtmlSanitizer } from "./htmlSanitizer.js";
 
 import {
   getCanvasAssignment
@@ -31,8 +30,7 @@ async function main() {
 
   const assignmentIds = [55043, 55044, 55045];
 
-  const window = new JSDOM("").window;
-  const purify = createDOMPurify(window);
+  const htmlSanitizer = createCanvasHtmlSanitizer();
 
   try {
 
@@ -49,24 +47,10 @@ async function main() {
 
       console.log(`\nOpdracht verwerken: ${assignment.name}`);
 
-      const sanitizedContent = purify.sanitize(
-        assignment.description ?? "",
-        {
-          FORBID_TAGS: [
-            "script",
-            "iframe",
-            "object",
-            "embed",
-            "form",
-            "svg",
-            "math"
-          ],
-          FORBID_ATTR: [
-            "style",
-            "srcset"
-          ]
-        }
-      );
+      const sanitizedContent =
+        htmlSanitizer.sanitizeBeforeEmbedding(
+          assignment.description ?? ""
+        );
 
       const embeddedContent = await embedCanvasImages(
         sanitizedContent,
@@ -74,16 +58,10 @@ async function main() {
         token!
       );
 
-      const safeContent = purify.sanitize(
-        embeddedContent,
-        {
-          FORBID_TAGS: [
-            "script", "iframe", "object",
-            "embed", "form", "svg", "math"
-          ],
-          FORBID_ATTR: ["style", "srcset"]
-        }
-      );
+      const safeContent =
+        htmlSanitizer.sanitizeAfterEmbedding(
+          embeddedContent
+        );
 
       sections.push(
         renderAssignment(assignment, safeContent)
@@ -192,7 +170,7 @@ async function main() {
     }
 
   } finally {
-    window.close();
+    htmlSanitizer.close();
   }
 }
 

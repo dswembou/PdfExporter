@@ -1,11 +1,13 @@
 import "dotenv/config";
 import { chromium } from "playwright";
-import { JSDOM } from "jsdom";
-import createDOMPurify from "dompurify";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { embedCanvasImages } from "./canvasImages.js";
 import { createCanvasApiClient } from "./canvasApiClient.js";
+import {
+  containsSensitiveUrlParameters,
+  createCanvasHtmlSanitizer
+} from "./htmlSanitizer.js";
 import { getPdfLinkDestinations } from "./pdfPageMapper.js";
 import { getCanvasAssignment } from "./canvasAssignments.js";
 
@@ -147,13 +149,6 @@ function escapeHtml(text: string): string {
   });
 }
 
-const discussionSanitizerOptions = {
-  FORBID_TAGS: [
-    "script", "iframe", "object", "embed", "form", "svg", "math", "link", "style"
-  ],
-  FORBID_ATTR: ["style", "srcset"]
-};
-
 const discussionStyles = `
   .toc-discussion a { font-style: italic; color: #245a81; }
   .discussion-details, .discussion-rubric {
@@ -258,8 +253,7 @@ async function main() {
 
   console.log(`Aantal modules: ${modules.length}`);
 
-  const window = new JSDOM("").window;
-  const purify = createDOMPurify(window);
+  const htmlSanitizer = createCanvasHtmlSanitizer();
 
   try {
     const chapters: string[] = [];
@@ -356,16 +350,10 @@ async function main() {
             `${coursePath}/pages/${encodeURIComponent(item.page_url)}`
           );
 
-          const sanitizedContent = purify.sanitize(
-            canvasPage.body ?? "",
-            {
-              FORBID_TAGS: [
-                "script", "iframe", "object",
-                "embed", "form", "svg", "math"
-              ],
-              FORBID_ATTR: ["style", "srcset"]
-            }
-          );
+          const sanitizedContent =
+            htmlSanitizer.sanitizeBeforeEmbedding(
+              canvasPage.body ?? ""
+            );
 
           const embeddedContent = await embedCanvasImages(
             sanitizedContent,
@@ -373,16 +361,10 @@ async function main() {
             token!
           );
 
-          const safeContent = purify.sanitize(
-            embeddedContent,
-            {
-              FORBID_TAGS: [
-                "script", "iframe", "object",
-                "embed", "form", "svg", "math"
-              ],
-              FORBID_ATTR: ["style", "srcset"]
-            }
-          );
+          const safeContent =
+            htmlSanitizer.sanitizeAfterEmbedding(
+              embeddedContent
+            );
 
           tocEntries.push(`
             <li class="toc-lesson">
@@ -421,16 +403,10 @@ async function main() {
             item.content_id
           );
 
-          const sanitizedContent = purify.sanitize(
-            assignment.description ?? "",
-            {
-              FORBID_TAGS: [
-                "script", "iframe", "object",
-                "embed", "form", "svg", "math"
-              ],
-              FORBID_ATTR: ["style", "srcset"]
-            }
-          );
+          const sanitizedContent =
+            htmlSanitizer.sanitizeBeforeEmbedding(
+              assignment.description ?? ""
+            );
 
           const embeddedContent = await embedCanvasImages(
             sanitizedContent,
@@ -438,16 +414,10 @@ async function main() {
             token!
           );
 
-          const safeContent = purify.sanitize(
-            embeddedContent,
-            {
-              FORBID_TAGS: [
-                "script", "iframe", "object",
-                "embed", "form", "svg", "math"
-              ],
-              FORBID_ATTR: ["style", "srcset"]
-            }
-          );
+          const safeContent =
+            htmlSanitizer.sanitizeAfterEmbedding(
+              embeddedContent
+            );
 
           tocEntries.push(`
             <li class="toc-lesson toc-assignment">
@@ -481,12 +451,15 @@ async function main() {
             ? null
             : await getCanvasAssignment(baseUrl!, token!, courseId!, discussion.assignment_id);
 
-          const sanitizedContent = purify.sanitize(
-            discussion.message ?? "",
-            discussionSanitizerOptions
-          );
+          const sanitizedContent =
+            htmlSanitizer.sanitizeBeforeEmbedding(
+              discussion.message ?? ""
+            );
           const embeddedContent = await embedCanvasImages(sanitizedContent, baseUrl!, token!);
-          const safeContent = purify.sanitize(embeddedContent, discussionSanitizerOptions);
+          const safeContent =
+            htmlSanitizer.sanitizeAfterEmbedding(
+              embeddedContent
+            );
 
           const discussionUrl = new URL(
             `/courses/${encodeURIComponent(courseId!)}/discussion_topics/${discussion.id}`,
@@ -847,12 +820,20 @@ async function main() {
       </html>
     `;
 
+    if (containsSensitiveUrlParameters(html)) {
+      throw new Error(
+        "Export-HTML bevat een gevoelige of signed URL-parameter."
+      );
+    }
+
     const browser = await chromium.launch({
       headless: true
     });
 
     try {
-      const page = await browser.newPage();
+      const page = await browser.newPage({
+        javaScriptEnabled: false
+      });
 
       // Afbeeldingen zijn al ingebed als data-URL.
       await page.route("**/*", route => route.abort());
@@ -1078,7 +1059,7 @@ async function main() {
       await browser.close();
     }
   } finally {
-    window.close();
+    htmlSanitizer.close();
   }
 }
 

@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import {
   getCanvasDiscussion
 } from "./canvasDiscussions.js";
+import { getSafeUrlForLog } from "./htmlSanitizer.js";
 
 interface CanvasModule {
   id: number;
@@ -263,16 +264,11 @@ async function main() {
     );
 
     console.log(
-      `Canvas-link: ${discussion.html_url}`
+      `Canvas-link: ${getSafeUrlForLog(discussion.html_url)}`
     );
 
     console.log(
-      "\n--- Beschrijving (HTML) ---"
-    );
-
-    console.log(
-      discussion.message
-        ?? "Geen beschrijving aanwezig."
+      "Ruwe HTML wordt om veiligheidsredenen niet gelogd."
     );
   }
 

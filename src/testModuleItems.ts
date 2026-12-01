@@ -1,5 +1,7 @@
 
 import "dotenv/config";
+import { createCanvasApiClient } from "./canvasApiClient.js";
+import { getSafeUrlForLog } from "./htmlSanitizer.js";
 
 interface CanvasModule {
   id: number;
@@ -28,55 +30,15 @@ if (!baseUrl || !token || !courseId) {
   throw new Error("Canvas-configuratie ontbreekt.");
 }
 
-const canvasUrl = baseUrl.replace(/\/+$/, "");
-
-async function fetchAllPages<T>(path: string): Promise<T[]> {
-  const results: T[] = [];
-
-  let nextUrl: string | null =
-    `${canvasUrl}${path}${path.includes("?") ? "&" : "?"}per_page=100`;
-
-  while (nextUrl) {
-    const response = await fetch(nextUrl, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json"
-      }
-    });
-
-    if (!response.ok) {
-      throw new Error(
-        `Canvas API-fout: HTTP ${response.status}`
-      );
-    }
-
-    const data = await response.json() as T[];
-
-    if (!Array.isArray(data)) {
-      throw new Error("Onverwacht API-antwoord.");
-    }
-
-    results.push(...data);
-
-    const linkHeader = response.headers.get("link");
-
-    const nextLink = linkHeader
-      ?.split(",")
-      .find(link => /rel="next"/.test(link));
-
-    const match = nextLink?.match(/<([^>]+)>/);
-
-    nextUrl = match ? match[1] : null;
-  }
-
-  return results;
-}
+const canvasApi = createCanvasApiClient(baseUrl, token);
+const coursePath =
+  `/api/v1/courses/${encodeURIComponent(courseId)}`;
 
 async function main() {
   console.log("Canvas-cursusstructuur ophalen...\n");
 
-  const modules = await fetchAllPages<CanvasModule>(
-    `/api/v1/courses/${encodeURIComponent(courseId)}/modules`
+  const modules = await canvasApi.getAll<CanvasModule>(
+    `${coursePath}/modules`
   );
 
   modules.sort((a, b) => a.position - b.position);
@@ -89,9 +51,8 @@ async function main() {
     console.log(`Gepubliceerd: ${module.published ? "Ja" : "Nee"}`);
     console.log("=".repeat(55));
 
-    const items = await fetchAllPages<CanvasModuleItem>(
-      `/api/v1/courses/${encodeURIComponent(courseId)}` +
-      `/modules/${module.id}/items`
+    const items = await canvasApi.getAll<CanvasModuleItem>(
+      `${coursePath}/modules/${module.id}/items`
     );
 
     items.sort((a, b) => a.position - b.position);
@@ -108,7 +69,9 @@ async function main() {
       );
 
       if (item.type === "Page") {
-        console.log(`     Page URL: ${item.page_url ?? "Onbekend"}`);
+        console.log(
+          `     Page URL aanwezig: ${Boolean(item.page_url)}`
+        );
       }
 
       if (item.type === "Assignment" || item.type === "Quiz") {
@@ -116,7 +79,11 @@ async function main() {
       }
 
       if (item.type === "ExternalUrl") {
-        console.log(`     Externe URL: ${item.external_url ?? "Onbekend"}`);
+        console.log(
+          `     Externe URL: ${
+            getSafeUrlForLog(item.external_url ?? "")
+          }`
+        );
       }
     }
 

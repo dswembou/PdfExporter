@@ -50,7 +50,10 @@ async function main() {
 
         if (!Array.isArray(destination) || !destination.length) {
           if (totalLinks <= 25) {
-            console.log("Geen interne bestemming:", annotation.url ?? annotation.dest);
+            console.log(
+              "Annotatie zonder interne bestemming gevonden.",
+              `Externe URL aanwezig: ${Boolean(annotation.url)}`
+            );
           }
           continue;
         }

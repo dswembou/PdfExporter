@@ -9,6 +9,7 @@ import {
   renderExternalUrl,
   externalUrlStyles
 } from "./externalUrlRenderer.js";
+import { getSafeUrlForLog } from "./htmlSanitizer.js";
 
 interface CanvasModule {
   id: number;
@@ -117,7 +118,9 @@ async function main() {
   for (const item of externalItems) {
 
     console.log(`Titel: ${item.title}`);
-    console.log(`URL: ${item.external_url}`);
+    console.log(
+      `URL: ${getSafeUrlForLog(item.external_url ?? "")}`
+    );
 
     renderedItems.push(
       renderExternalUrl(
