@@ -1,0 +1,633 @@
+npm notice run pdf_exporter@1.0.0 npx
+npm notice run ^"tsx^" src/testIntegratedCoursePdf.ts
+Canvas-cursus ophalen...
+Cursus: Ontwikkelcursus - Unity Prototypes
+Aantal modules: 24
+
+Module 1: Testmodule PDF Exporter
+  Tussenkop toegevoegd: testkop
+  Overgeslagen [File]: canvas-lesboek.pdf
+  Overgeslagen [File]: bonnetje_dirk.jpeg
+  Overgeslagen [File]: feedback_poster.docx
+  Overgeslagen [File]: Theory_U_morph_opzet.pptx
+  Externe website toegevoegd: Unity
+  Overgeslagen [Discussion]: testDiscussie
+  Tussenkop toegevoegd: tweede testkop
+  Pagina toegevoegd: reguliere pagina
+  Overgeslagen [Discussion]: Testdiscussie met beoordeling
+
+Module 2: Cursus Huisstijl Template Instructies [Niet Publiceren!]
+Afbeelding 2441: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2441 toegevoegd
+Afbeelding 2450: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2450 toegevoegd
+Afbeelding 2437: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2437 toegevoegd
+Afbeelding 2435: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2435 toegevoegd
+Afbeelding 2436: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2436 toegevoegd
+  Pagina toegevoegd: Cursus Huisstijl Template Handleiding
+
+Module 3: Instructies voor docent (Niet publiceren!)
+  Pagina toegevoegd: Hoe gebruik ik dit didactisch sjabloon?
+
+Module 4: 1. Introductie
+  Pagina toegevoegd: 1.1 Woord vooraf
+  Pagina toegevoegd: 1.2 Planning
+  Pagina toegevoegd: 1.3 Beoordeling
+  Pagina toegevoegd: 1.4 Coding conventions
+Afbeelding 2705: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2705 toegevoegd
+Afbeelding 2712: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2712 toegevoegd
+Afbeelding 2715: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2715 toegevoegd
+Afbeelding 2720: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2720 toegevoegd
+Afbeelding 2724: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2724 toegevoegd
+  Pagina toegevoegd: 1.5 Praat als een programmeur
+  Pagina toegevoegd: 1.6 De tien geboden
+
+Module 5: 2. Week 1
+  Pagina toegevoegd: 2.1 Unity installatie
+
+Module 6: 3. Week 2
+Afbeelding 2803: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2803 toegevoegd
+  Pagina toegevoegd: 3.1 Textadventure
+Afbeelding 2805: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2805 toegevoegd
+Afbeelding 2806: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2806 toegevoegd
+Afbeelding 2807: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2807 toegevoegd
+Afbeelding 2808: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2808 toegevoegd
+Afbeelding 2809: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2809 toegevoegd
+Afbeelding 2814: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2814 toegevoegd
+Afbeelding 2816: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2816 toegevoegd
+Afbeelding 2817: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2817 toegevoegd
+Afbeelding 2807: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2807 toegevoegd
+Afbeelding 2823: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2823 toegevoegd
+Afbeelding 2824: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2824 toegevoegd
+Afbeelding 2826: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2826 toegevoegd
+Afbeelding 2828: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2828 toegevoegd
+Afbeelding 2834: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2834 toegevoegd
+Afbeelding 2835: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2835 toegevoegd
+  Pagina toegevoegd: 3.2 Aan de slag
+  Opdracht toegevoegd: 3.3 Opdracht: TextAdventure
+
+Module 7: 4. Week 3
+Afbeelding 2840: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2840 toegevoegd
+Afbeelding 2842: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2842 toegevoegd
+Afbeelding 2843: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2843 toegevoegd
+Afbeelding 2844: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2844 toegevoegd
+Afbeelding 2845: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2845 toegevoegd
+Afbeelding 2846: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2846 toegevoegd
+Afbeelding 2847: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2847 toegevoegd
+Afbeelding 2848: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2848 toegevoegd
+Afbeelding 2849: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2849 toegevoegd
+Afbeelding 2850: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2850 toegevoegd
+Afbeelding 2851: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2851 toegevoegd
+Afbeelding 2852: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2852 toegevoegd
+Afbeelding 2853: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2853 toegevoegd
+Afbeelding 2854: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2854 toegevoegd
+Afbeelding 2855: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2855 toegevoegd
+Afbeelding 2856: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2856 toegevoegd
+Afbeelding 2857: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2857 toegevoegd
+Afbeelding 2858: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2858 toegevoegd
+Afbeelding 2859: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2859 toegevoegd
+Afbeelding 2860: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2860 toegevoegd
+Afbeelding 2864: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2864 toegevoegd
+Afbeelding 2865: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2865 toegevoegd
+Afbeelding 2867: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2867 toegevoegd
+Afbeelding 2868: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2868 toegevoegd
+Afbeelding 2869: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2869 toegevoegd
+Afbeelding 2884: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2884 toegevoegd
+Afbeelding 2889: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2889 toegevoegd
+  Pagina toegevoegd: 4.1 Verder met de textadventure
+Afbeelding 2903: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2903 toegevoegd
+Afbeelding 2905: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2905 toegevoegd
+Afbeelding 2908: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2908 toegevoegd
+Afbeelding 2910: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2910 toegevoegd
+Afbeelding 2912: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2912 toegevoegd
+Afbeelding 2914: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2914 toegevoegd
+Afbeelding 2915: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2915 toegevoegd
+  Pagina toegevoegd: 4.2 De gameflow
+  Opdracht toegevoegd: 4.3 Opdracht: TextAdventure 2 punt 0
+
+Module 8: 5. Week 4
+  Pagina toegevoegd: 5.1 Scriptable Objects
+  Opdracht toegevoegd: 5.2 Opdracht: TextAdventure 3 punt 0
+
+Module 9: 6. Week 5
+Afbeelding 2939: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2939 toegevoegd
+Afbeelding 2941: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2941 toegevoegd
+Afbeelding 2943: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2943 toegevoegd
+Afbeelding 2945: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2945 toegevoegd
+Afbeelding 2969: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2969 toegevoegd
+Afbeelding 2970: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2970 toegevoegd
+Afbeelding 2971: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2971 toegevoegd
+Afbeelding 2972: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2972 toegevoegd
+Afbeelding 2973: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2973 toegevoegd
+  Pagina toegevoegd: 6.1 Singleton Pattern
+  Pagina toegevoegd: 6.2 Opdracht: Singletons
+
+Module 10: 7. Week 6
+Afbeelding 2975: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2975 toegevoegd
+Afbeelding 2976: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2976 toegevoegd
+  Pagina toegevoegd: 7.1 Master Singleton
+  Pagina toegevoegd: 7.2 Opdracht: Master Singleton
+
+Module 11: 8. Periode 2: Week 1
+Afbeelding 2977: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2977 toegevoegd
+Afbeelding 2981: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 2981 toegevoegd
+Afbeelding 3003: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3003 toegevoegd
+Afbeelding 3004: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3004 toegevoegd
+Afbeelding 3005: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3005 toegevoegd
+Afbeelding 3007: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3007 toegevoegd
+Afbeelding 3009: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3009 toegevoegd
+Afbeelding 3010: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3010 toegevoegd
+Afbeelding 3013: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3013 toegevoegd
+Afbeelding 3015: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3015 toegevoegd
+Afbeelding 3018: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3018 toegevoegd
+Afbeelding 3021: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3021 toegevoegd
+Afbeelding 3022: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3022 toegevoegd
+  Pagina toegevoegd: 8.1 Object Pooling
+  Pagina toegevoegd: 8.2 Opdracht
+
+Module 12: 9. Periode 2: Week 3
+Afbeelding 3067: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3067 toegevoegd
+Afbeelding 3068: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3068 toegevoegd
+Afbeelding 3070: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3070 toegevoegd
+Afbeelding 3073: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3073 toegevoegd
+Afbeelding 3077: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3077 toegevoegd
+Afbeelding 3081: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3081 toegevoegd
+Afbeelding 3083: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3083 toegevoegd
+Afbeelding 3087: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3087 toegevoegd
+  Pagina toegevoegd: 9.1 Inheritance, Interface en Abstract classes
+  Pagina toegevoegd: 9.2 Opdracht
+
+Module 13: 10. How to start an RPG
+  Pagina toegevoegd: 10.1 User stories
+Afbeelding 3107: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3107 toegevoegd
+Afbeelding 3108: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3108 toegevoegd
+Afbeelding 3110: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3110 toegevoegd
+Afbeelding 3111: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3111 toegevoegd
+Afbeelding 3114: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3114 toegevoegd
+Afbeelding 3115: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3115 toegevoegd
+Afbeelding 3137: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3137 toegevoegd
+  Pagina toegevoegd: 10.2 New Input system
+Afbeelding 3159: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3159 toegevoegd
+Afbeelding 3160: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3160 toegevoegd
+Afbeelding 3161: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3161 toegevoegd
+Afbeelding 3162: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3162 toegevoegd
+Afbeelding 3163: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3163 toegevoegd
+Afbeelding 3164: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3164 toegevoegd
+Afbeelding 3165: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3165 toegevoegd
+Afbeelding 3166: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3166 toegevoegd
+Afbeelding 3167: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3167 toegevoegd
+Afbeelding 3168: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3168 toegevoegd
+Afbeelding 3169: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3169 toegevoegd
+Afbeelding 3170: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3170 toegevoegd
+Afbeelding 3171: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3171 toegevoegd
+Afbeelding 3172: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3172 toegevoegd
+Afbeelding 3173: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3173 toegevoegd
+Afbeelding 3174: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3174 toegevoegd
+  Pagina toegevoegd: 10.3 2D movement
+Afbeelding 3175: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3175 toegevoegd
+Afbeelding 3176: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3176 toegevoegd
+Afbeelding 3177: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3177 toegevoegd
+Afbeelding 3178: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3178 toegevoegd
+Afbeelding 3179: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3179 toegevoegd
+Afbeelding 3180: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3180 toegevoegd
+Afbeelding 3181: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3181 toegevoegd
+Afbeelding 3182: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3182 toegevoegd
+Afbeelding 3183: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3183 toegevoegd
+Afbeelding 3184: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3184 toegevoegd
+Afbeelding 3185: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3185 toegevoegd
+Afbeelding 3186: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3186 toegevoegd
+  Pagina toegevoegd: 10.4 3D Movement
+  Pagina toegevoegd: 10.5 Beoordelingscriteria
+
+Module 14: 11. Inventory system
+Afbeelding 3189: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3189 toegevoegd
+Afbeelding 3190: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3190 toegevoegd
+Afbeelding 3191: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3191 toegevoegd
+Afbeelding 3192: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3192 toegevoegd
+Afbeelding 3193: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3193 toegevoegd
+Afbeelding 3194: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3194 toegevoegd
+Afbeelding 3195: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3195 toegevoegd
+Afbeelding 3196: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3196 toegevoegd
+Afbeelding 3197: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3197 toegevoegd
+Afbeelding 3198: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3198 toegevoegd
+Afbeelding 3199: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3199 toegevoegd
+Afbeelding 3200: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3200 toegevoegd
+Afbeelding 3201: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3201 toegevoegd
+Afbeelding 3202: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3202 toegevoegd
+Afbeelding 3204: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3204 toegevoegd
+Afbeelding 3206: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3206 toegevoegd
+Afbeelding 3207: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3207 toegevoegd
+Afbeelding 3208: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3208 toegevoegd
+Afbeelding 3209: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3209 toegevoegd
+Afbeelding 3210: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3210 toegevoegd
+Afbeelding 3211: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3211 toegevoegd
+Afbeelding 3212: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3212 toegevoegd
+Afbeelding 3213: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3213 toegevoegd
+Afbeelding 3214: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3214 toegevoegd
+Afbeelding 3215: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3215 toegevoegd
+Afbeelding 3216: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3216 toegevoegd
+Afbeelding 3218: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3218 toegevoegd
+Afbeelding 3220: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3220 toegevoegd
+Afbeelding 3221: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3221 toegevoegd
+Afbeelding 3224: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3224 toegevoegd
+Afbeelding 3225: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3225 toegevoegd
+  Pagina toegevoegd: 11.1 Inventory system uitleg
+  Pagina toegevoegd: 11.2 Features uitwerken LESSON UP
+
+Module 15: 12. Observer Pattern
+  Pagina toegevoegd: 12.1 Lesson up OBSERVER
+  Pagina toegevoegd: 12.2 User stories
+
+Module 16: 13. Stats voor een RPG
+  Pagina toegevoegd: 13.1 Stats voor een RPG
+  Pagina toegevoegd: 13.2 Opdracht: AwesomeRPG
+  Pagina toegevoegd: 13.3 Classes in diagrammen
+  Pagina toegevoegd: 13.4 Opdracht: DamageDealer script
+  Pagina toegevoegd: 13.5 Lesson Up Link
+
+Module 17: 14. Periode 2: Week 5
+Afbeelding 3248: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3248 toegevoegd
+Afbeelding 3253: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3253 toegevoegd
+  Pagina toegevoegd: 14.1 Gezondheid
+  Pagina toegevoegd: 14.2 Opdracht: Vijandelijke gezondheid
+  Pagina toegevoegd: 14.3 Progression Design
+  Pagina toegevoegd: 14.4 Opdracht: Implementeer de stats
+
+Module 18: 15. Periode 2: Week 6
+Afbeelding 3258: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3258 toegevoegd
+Afbeelding 3259: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3259 toegevoegd
+  Pagina toegevoegd: 15.1 Ervaringspunten
+Afbeelding 3260: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3260 toegevoegd
+Afbeelding 3261: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3261 toegevoegd
+Afbeelding 3262: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3262 toegevoegd
+  Pagina toegevoegd: 15.2 Progression Stats aanpassen
+Afbeelding 3265: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3265 toegevoegd
+Afbeelding 3266: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3266 toegevoegd
+Afbeelding 3269: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3269 toegevoegd
+Afbeelding 3270: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3270 toegevoegd
+Afbeelding 3271: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3271 toegevoegd
+Afbeelding 3273: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3273 toegevoegd
+Afbeelding 3274: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3274 toegevoegd
+Afbeelding 3276: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3276 toegevoegd
+Afbeelding 3277: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3277 toegevoegd
+  Pagina toegevoegd: 15.3 Tijd om te vechten
+
+Module 19: 16. Periode 2: Week 8
+Afbeelding 3278: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3278 toegevoegd
+Afbeelding 3280: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3280 toegevoegd
+Afbeelding 3281: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3281 toegevoegd
+Afbeelding 3282: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3282 toegevoegd
+Afbeelding 3283: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3283 toegevoegd
+Afbeelding 3284: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3284 toegevoegd
+Afbeelding 3285: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3285 toegevoegd
+Afbeelding 3307: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3307 toegevoegd
+  Pagina toegevoegd: 16.1 Saving systeem
+  Pagina toegevoegd: 16.2 Opdracht: Health bewaren
+  Pagina toegevoegd: 16.3 Opdracht: Extra scenes
+Afbeelding 3308: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3308 toegevoegd
+Afbeelding 3309: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3309 toegevoegd
+Afbeelding 3310: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3310 toegevoegd
+Afbeelding 3311: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3311 toegevoegd
+Afbeelding 3332: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3332 toegevoegd
+Afbeelding 3334: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3334 toegevoegd
+Afbeelding 3335: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3335 toegevoegd
+Afbeelding 3336: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3336 toegevoegd
+Afbeelding 3337: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3337 toegevoegd
+  Pagina toegevoegd: 16.4 Coroutines
+Afbeelding 3338: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3338 toegevoegd
+Afbeelding 3339: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3339 toegevoegd
+Afbeelding 3340: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3340 toegevoegd
+Afbeelding 3341: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3341 toegevoegd
+Afbeelding 3342: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3342 toegevoegd
+Afbeelding 3363: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3363 toegevoegd
+  Pagina toegevoegd: 16.5 Scene laden
+Afbeelding 3365: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3365 toegevoegd
+  Pagina toegevoegd: 16.6 Opdracht: Speler naast de portal
+
+Module 20: 17. Periode 3: Week 1
+Afbeelding 3371: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3371 toegevoegd
+Afbeelding 3372: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3372 toegevoegd
+Afbeelding 3373: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3373 toegevoegd
+  Pagina toegevoegd: 17.1 Fade In Fade Out
+  Pagina toegevoegd: 17.2 Opdracht: Fades tussen scenes
+Afbeelding 3374: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3374 toegevoegd
+Afbeelding 3375: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3375 toegevoegd
+Afbeelding 3376: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3376 toegevoegd
+Afbeelding 3377: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3377 toegevoegd
+Afbeelding 3378: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3378 toegevoegd
+  Pagina toegevoegd: 17.3 Wapens
+  Pagina toegevoegd: 17.4 Opdracht: Wapen wisselen
+
+Module 21: 18. Periode 3: Week 2
+Afbeelding 3379: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3379 toegevoegd
+Afbeelding 3380: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3380 toegevoegd
+Afbeelding 3381: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3381 toegevoegd
+Afbeelding 3382: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3382 toegevoegd
+  Pagina toegevoegd: 18.1 Checkpoints tussen scenes
+  Pagina toegevoegd: 18.2 Opdracht: Werkende checkpoint
+Afbeelding 3394: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3394 toegevoegd
+Afbeelding 3395: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3395 toegevoegd
+Afbeelding 3396: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3396 toegevoegd
+Afbeelding 3397: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3397 toegevoegd
+Afbeelding 3398: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3398 toegevoegd
+Afbeelding 3399: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3399 toegevoegd
+Afbeelding 3400: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3400 toegevoegd
+Afbeelding 3401: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3401 toegevoegd
+Afbeelding 3403: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3403 toegevoegd
+Afbeelding 3405: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3405 toegevoegd
+Afbeelding 3406: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3406 toegevoegd
+Afbeelding 3407: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3407 toegevoegd
+Afbeelding 3410: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3410 toegevoegd
+Afbeelding 3411: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3411 toegevoegd
+Afbeelding 3412: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3412 toegevoegd
+Afbeelding 3413: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3413 toegevoegd
+Afbeelding 3414: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3414 toegevoegd
+Afbeelding 3415: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3415 toegevoegd
+  Pagina toegevoegd: 18.3 Projectiles
+  Pagina toegevoegd: 18.4 Opdracht: Projectielen
+
+Module 22: 19. Periode 3: Week 3
+Afbeelding 3458: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3458 toegevoegd
+Afbeelding 3461: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3461 toegevoegd
+Afbeelding 3462: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3462 toegevoegd
+Afbeelding 3463: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3463 toegevoegd
+  Pagina toegevoegd: 19.1 Geavanceerde keuzes
+Afbeelding 3464: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3464 toegevoegd
+Afbeelding 3465: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3465 toegevoegd
+Afbeelding 3467: download via cdn.inst-fs-fra-prod.inscloudgate.net
+Afbeelding 3467 toegevoegd
+  Pagina toegevoegd: 19.2 AI in de RPG
+
+Module 23: 20. Periode 4: Quest 1 t/m 4
+  Pagina toegevoegd: 20.1 Quest 1
+  Pagina toegevoegd: 20.2 Quest 2
+  Pagina toegevoegd: 20.3 Quest 3
+  Pagina toegevoegd: 20.4 Quest 4
+
+Module 24: 21. Periode 4: Quest 5 t/m 8
+  Pagina toegevoegd: 21.1 Quest 5
+  Pagina toegevoegd: 21.2 Quest 6
+  Pagina toegevoegd: 21.3 Quest 7
+  Pagina toegevoegd: 21.4 Quest 8
+
+Eerste PDF-generatie...
+Paginanummers analyseren...
+Aantal gekoppelde paginanummers: 96
+Tweede PDF-generatie...
+Paginanummers valideren...
+Alle paginanummers zijn correct!
+
+PDF succesvol gegenereerd!
+Modules verwerkt: 24
+Canvas-pagina's verwerkt: 68
+Canvas-opdrachten verwerkt: 3
+Tussenkoppen verwerkt: 2
+Externe websites verwerkt: 1
+
+--- Moduleonderdelen statistieken ---
+SubHeader: 2
+File: 4
+ExternalUrl: 1
+Discussion: 2
+Page: 68
+Assignment: 3
+
+Totaal aangetroffen: 80
+Totaal verwerkt: 74
+Totaal overgeslagen: 6
+Inhoudsopgave-items: 96
+Moduleonderdelenstatistieken gevalideerd.
+Inhoudsopgavestatistieken gevalideerd.
+Bestand: C:\Users\dvwak\Development\PDF_Exporter\output\canvas-integrated-course.pdf

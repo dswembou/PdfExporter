@@ -1,0 +1,48 @@
+# Roadmap — Canvas PDF Exporter
+
+Status overdracht: 1 december 2026. Gebruiker heeft 18j.6 expliciet geaccepteerd. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
+
+## Afgerond
+- [x] 18j.1 Back-up en inventarisatie
+- [x] 18j.2 Centrale verwerking moduleonderdelen
+- [x] 18j.3 Tussenkoppen en externe websites
+- [x] 18j.4 Afbeeldingsbestanden en bestandsverwijzingen
+- [x] 18j.5 Reguliere en beoordeelde Canvas-discussies
+- [x] 18j.6 PDF-bijlagen
+
+## 18j.6 — PDF-bijlagen (AFGEROND EN GEACCEPTEERD)
+Geaccepteerd op 1 december 2026. Acceptatie-export: 80 van 80 module-items verwerkt, 103 TOC-items, 1 PDF-bijlage met 4 ingevoegde bronpagina's, 216 uiteindelijke pagina's en 108 geldige interne links zonder ongeldige links of dubbele footers.
+
+Doel: PDF-module-items niet alleen linken maar daadwerkelijk opnemen achteraan het lesboek, in cursusvolgorde, met voorblad, interne verwijzing en afzonderlijke TOC-vermelding.
+
+### Aanpak
+1. Inspecteer actuele centrale exportengine, package.json en de PDF-hulpmiddelen. Controleer git status en maak herstelpunt. Herhaal zo nodig de 18j.5-baseline. Zoek bestaande tests zoals testCanvasPdfDownload.ts, testPdfAnalyzer.ts, testPdfAppendixRenderer.ts, testMultiplePdfAppendices.ts, testPdfPagePositionMapper.ts, testPdfTocWithAppendices.ts en testCanvasAppendixIntegration.ts; verifieer namen en interfaces.
+2. Voeg bij File-classificatie een PDF-branch toe vóór generieke verwijzing. Download via downloadCanvasFile, controleer signatuur, analyseer, weiger versleutelde/lege/te grote bestanden. Maak een genummerde PdfAppendix en bewaar bytes afzonderlijk. Render in het hoofdstuk de bijlageverwijzing met eigen lesson-anchor en behoud modulevolgorde. Gebruik bestaande renderer, geen nieuwe downloadimplementatie.
+3. Voeg bijlagevoorbladen na alle hoofdstukken toe en voeg per cover één afzonderlijke TOC-entry toe met appendix-anchor. Behoud module-item TOC-entry voor de verwijzing. Voeg pdfAppendixStyles toe. Bepaal coverposities uit de basis-PDF via betrouwbare linkmapping. Voeg bronpagina's direct na hun eigen cover in via mergePdfAppendices; verifieer meerdere bijlagen en volgorde. Geen hardcoded paginaposities.
+4. Tel PDF-module-items apart van generieke verwijzingen; tel een bijlagevoorblad niet als extra Canvas-module-item. Houd TOC-formule apart. Log aantal bijlagen, bronpagina's, oorspronkelijke en uiteindelijke paginacount. Bij mislukte download/ongeldige PDF: expliciete fout of duidelijk gemelde fallback naar Canvas-link; bespreek gewenste policy met gebruiker, nooit stil overslaan.
+5. Nummering en TOC mogen niet aantoonbaar onjuist worden opgeleverd. Voor huidige test met één bijlage achteraan veranderen eerdere bestemmingen niet; bij meerdere bijlagen moeten latere coverposities worden gecorrigeerd. Hergebruik position mapper en addPdfPageNumbers indien nodig; schakel oude footer uit. Robuuste algemene TOC-mapping is formeel 18j.7, maar blokkerende correctheidsproblemen moeten nu worden opgelost of als blocker worden gemeld.
+6. Voer gerichte tests en volledige lokale export uit: `npx.cmd tsx src/testIntegratedCoursePdf.ts`. Open output/canvas-integrated-course.pdf en controleer visueel. Wacht op expliciete acceptatie.
+
+### Acceptatiecriteria 18j.6
+- Volledige export zonder foutmeldingen; alle eerder geaccepteerde functies blijven werken.
+- In testmodule staat een herkenbare verwijzing naar canvas-lesboek.pdf, met klikbare link naar eigen bijlagevoorblad.
+- Achteraan staat Bijlage 1 met correct bronmodule, titel en 4 oorspronkelijke PDF-pagina's in juiste volgorde; geen ontbrekende of afgesneden inhoud.
+- Bijlage heeft eigen TOC-entry; moduleverwijzing blijft ook in TOC. Links openen juiste bestemmingen.
+- Word en PowerPoint blijven gewone Canvas-verwijzingen, JPEG blijft ingesloten; beide discussies en rubric blijven intact.
+- Bij ongewijzigde testcursus: 24 modules, 68 Page, 3 Assignment, 2 SubHeader, 1 ExternalUrl, 1 afbeeldingsbestand, 2 gewone bestandsverwijzingen, 1 PDF-bijlage-item, 1 reguliere en 1 beoordeelde discussie. 80 verwerkt, 0 overgeslagen. 103 TOC-items bij gekozen dubbele vermelding (102 bestaande + 1 bijlagecover). 1 bijlage, 4 ingevoegde bronpagina's plus 1 cover. Totaal PDF-pagina's niet hardcoderen.
+- Geen dubbele footers of misleidende paginanummers; eventuele resterende algemene nummeringsbeperkingen expliciet melden.
+
+## 18j.7 — Definitieve TOC en paginanummering
+Maak mapping onafhankelijk van afgebroken titels en interne links buiten de TOC. Overweeg één vaste, enkelregelige meetlink per TOC-entry met herkenbare positie; controleer echte annotaties en voorkom dubbeltelling. Gebruik twee-pass render, bepaal basis-coverposities, bereken final mapping met createPdfPagePositionMap, vul definitieve nummers, controleer dat basis-layout stabiel blijft, merge, voeg één doorlopende footer toe, valideer alle links én zichtbare nummers. Test lange titels, meerdere bijlagen, A4/landscape/A3/A5, rotaties 90/180/270, TOC over meerdere pagina's, geen bijlagen, links naar hoofdstukken en bijlagen. Controleer semantische bestemmingen en regressies. Wacht acceptatie.
+
+## 18j.8 — Beveiliging en foutafhandeling
+Audit API-origin en redirectbeleid, pagination, timeouts, streaminglimieten, downloadhostbeleid/SSRF, MIME/signatuur, sanitization voor en na transformaties, browsernetwerk en scripts, signed URL/verifier-lekkage, veilige logs, secrets/gitignore, publicatiestatus en autorisatie. Test ontbrekende IDs, 401/403/404/429/5xx, corrupte/versleutelde PDF, te grote bestanden, unsupported MIME, ontbrekende afbeeldingen en netwerkproblemen. Beslis expliciet fail-fast versus fallback; geen stil dataverlies. Geen persoonsgegevens of studentreacties. Test met mocks/fixtures en geautoriseerde data. Geen productieclaim zonder review.
+
+## 18k — Volledige acceptatietest
+Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één andere geautoriseerde cursus indien beschikbaar. Test lege modules, lange titels, ontbrekende content, meerdere bijlagen, verschillende publicatiestatussen en grote cursussen. Controleer PDF-visueel, TOC-links, nummering, statistieken, bestandsgrootte, runtime en foutmeldingen. Documenteer resultaten, beperkingen en releasebesluit. Quiz en ExternalTool zijn nog niet getest in huidige cursus; toekomstige ondersteuning bij voorkeur veilige Canvas-link, geen quizvragen/antwoorden of externe toolinhoud exporteren zonder apart besluit.
+
+## Toekomstige fase — LTI 1.3 en productie
+Na stabiele exportengine: scheid CLI/testharnas van herbruikbare exportservice; ontwerp LTI 1.3 OIDC-login, launch JWT-validatie (issuer, audience, nonce, state, deployment, expiry), JWKS/keybeheer, sessies en rolcontrole. REST API-toegang afzonderlijk via goedgekeurde OAuth/scopes; geen persoonlijke token. Bepaal publicatie-/rechtenbeleid, exportinstellingen, opslag/retentie, job queue, limieten, observability, toegankelijkheid, beheer en hosting (Proxmox is eerder genoemd als mogelijkheid, niet vastgesteld). Stem af met functioneel beheer, informatiebeveiliging en Canvas-beheerder. Geen productie-uitrol zonder toestemming en acceptatie.
+
+## Startprompt voor OpenCode
+Lees AGENTS.md, PROJECT_CONTEXT.md en ROADMAP.md. Inspecteer de actuele lokale repository en bestaande tests. We hebben 18j.5 geaccepteerd. Start uitsluitend met 18j.6: PDF-bijlagen integreren in de bestaande exportengine. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de afgebakende wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.
