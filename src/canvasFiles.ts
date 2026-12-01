@@ -1,4 +1,6 @@
 
+import { createCanvasApiClient } from "./canvasApiClient.js";
+
 export interface CanvasFile {
   id: number;
   display_name: string;
@@ -32,28 +34,12 @@ export async function getCanvasFile(
   fileId: number
 ): Promise<CanvasFile> {
 
-  const canvasOrigin = new URL(baseUrl).origin;
+  const apiPath =
+    `/api/v1/courses/${encodeURIComponent(courseId)}` +
+    `/files/${encodeURIComponent(fileId)}`;
 
-  const url = new URL(
-    `/api/v1/courses/${encodeURIComponent(courseId)}/files/${encodeURIComponent(fileId)}`,
-    canvasOrigin
-  );
-
-  const response = await fetch(url, {
-    redirect: "error",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/json"
-    }
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      `Canvas API-fout bij bestand ${fileId}: ${response.status}`
-    );
-  }
-
-  return response.json() as Promise<CanvasFile>;
+  return createCanvasApiClient(baseUrl, token)
+    .getJson<CanvasFile>(apiPath);
 }
 
 export function classifyCanvasFile(

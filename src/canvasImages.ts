@@ -1,5 +1,6 @@
 
 import { JSDOM } from "jsdom";
+import { createCanvasApiClient } from "./canvasApiClient.js";
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MAX_IMAGES = 50;
@@ -44,6 +45,10 @@ export async function embedCanvasImages(
   }
 
   const canvasOrigin = new URL(canvasBaseUrl).origin;
+  const apiClient = createCanvasApiClient(
+    canvasBaseUrl,
+    token
+  );
 
   try {
     for (const image of images) {
@@ -59,24 +64,9 @@ export async function embedCanvasImages(
       }
 
       try {
-        const metadataResponse = await fetch(
-          `${canvasOrigin}/api/v1/files/${fileId}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/json"
-            },
-            redirect: "error"
-          }
+        const file = await apiClient.getJson<CanvasFile>(
+          `/api/v1/files/${fileId}`
         );
-
-        if (!metadataResponse.ok) {
-          throw new Error(
-            `Metadata niet beschikbaar: ${metadataResponse.status}`
-          );
-        }
-
-        const file = await metadataResponse.json() as CanvasFile;
         const imageUrl = new URL(file.url);
 
         // Alleen bestanden van dezelfde Canvas-host ophalen.

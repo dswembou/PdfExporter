@@ -1,4 +1,6 @@
 
+import { createCanvasApiClient } from "./canvasApiClient.js";
+
 export interface CanvasRubricRating {
   id: string;
   description: string;
@@ -36,27 +38,10 @@ export async function getCanvasAssignment(
   assignmentId: number
 ): Promise<CanvasAssignment> {
 
-  const canvasOrigin = new URL(baseUrl).origin;
-
-  const url = new URL(
+  const apiPath =
     `/api/v1/courses/${encodeURIComponent(courseId)}` +
-    `/assignments/${encodeURIComponent(assignmentId)}`,
-    canvasOrigin
-  );
+    `/assignments/${encodeURIComponent(assignmentId)}`;
 
-  const response = await fetch(url, {
-    redirect: "error",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/json"
-    }
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      `Canvas API-fout bij opdracht ${assignmentId}: ${response.status}`
-    );
-  }
-
-  return response.json() as Promise<CanvasAssignment>;
+  return createCanvasApiClient(baseUrl, token)
+    .getJson<CanvasAssignment>(apiPath);
 }

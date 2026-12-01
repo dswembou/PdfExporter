@@ -1,4 +1,6 @@
 
+import { createCanvasApiClient } from "./canvasApiClient.js";
+
 export interface CanvasDiscussion {
 
   id: number;
@@ -39,31 +41,10 @@ export async function getCanvasDiscussion(
   discussionId: number
 ): Promise<CanvasDiscussion> {
 
-  const canvasOrigin = new URL(baseUrl).origin;
-
-  const url = new URL(
+  const apiPath =
     `/api/v1/courses/${encodeURIComponent(courseId)}` +
-    `/discussion_topics/${encodeURIComponent(discussionId)}`,
-    canvasOrigin
-  );
+    `/discussion_topics/${encodeURIComponent(discussionId)}`;
 
-  const response = await fetch(url, {
-
-    redirect: "error",
-
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/json"
-    }
-  });
-
-  if (!response.ok) {
-
-    throw new Error(
-      `Canvas API-fout bij discussie ${discussionId}: ` +
-      `${response.status}`
-    );
-  }
-
-  return response.json() as Promise<CanvasDiscussion>;
+  return createCanvasApiClient(baseUrl, token)
+    .getJson<CanvasDiscussion>(apiPath);
 }

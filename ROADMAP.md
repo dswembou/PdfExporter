@@ -1,6 +1,6 @@
 # Roadmap — Canvas PDF Exporter
 
-Status overdracht: 1 december 2026. Gebruiker heeft 18j.7 expliciet geaccepteerd. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
+Status overdracht: 1 december 2026. Gebruiker heeft 18j.8a expliciet geaccepteerd; 18j.8 is nog niet volledig afgerond. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
 
 ## Afgerond
 - [x] 18j.1 Back-up en inventarisatie
@@ -10,6 +10,7 @@ Status overdracht: 1 december 2026. Gebruiker heeft 18j.7 expliciet geaccepteerd
 - [x] 18j.5 Reguliere en beoordeelde Canvas-discussies
 - [x] 18j.6 PDF-bijlagen
 - [x] 18j.7 Definitieve TOC en paginanummering
+- [x] 18j.8a Veilige Canvas-API-laag
 
 ## 18j.6 — PDF-bijlagen (AFGEROND EN GEACCEPTEERD)
 Geaccepteerd op 1 december 2026. Acceptatie-export: 80 van 80 module-items verwerkt, 103 TOC-items, 1 PDF-bijlage met 4 ingevoegde bronpagina's, 216 uiteindelijke pagina's en 108 geldige interne links zonder ongeldige links of dubbele footers.
@@ -41,6 +42,11 @@ Maak mapping onafhankelijk van afgebroken titels en interne links buiten de TOC.
 ## 18j.8 — Beveiliging en foutafhandeling
 Audit API-origin en redirectbeleid, pagination, timeouts, streaminglimieten, downloadhostbeleid/SSRF, MIME/signatuur, sanitization voor en na transformaties, browsernetwerk en scripts, signed URL/verifier-lekkage, veilige logs, secrets/gitignore, publicatiestatus en autorisatie. Test ontbrekende IDs, 401/403/404/429/5xx, corrupte/versleutelde PDF, te grote bestanden, unsupported MIME, ontbrekende afbeeldingen en netwerkproblemen. Beslis expliciet fail-fast versus fallback; geen stil dataverlies. Geen persoonsgegevens of studentreacties. Test met mocks/fixtures en geautoriseerde data. Geen productieclaim zonder review.
 
+### 18j.8a — Veilige Canvas-API-laag (AFGEROND EN GEACCEPTEERD)
+Geaccepteerd op 1 december 2026. De centrale API-laag beperkt bearer-authenticatie tot exact de geconfigureerde HTTPS Canvas-origin, weigert redirects, URL-credentials en afwijkende poorten, begrenst tijd, JSON-bytes, pagina's en items, valideert paginatie vóór iedere request en geeft tokenvrije fouten voor ongeldige JSON en HTTP 401/403/404/429/5xx. Mocktests, gerichte helpertests en de volledige export zijn geslaagd: 80 van 80 module-items, 103 TOC-items, 216 pagina's en 211 geldige interne links.
+
+Openstaand binnen 18j.8: downloadlaag en MIME/signaturen verder centraliseren, uniforme HTML-sanitization, signed/verifier-URL's uit oude testlogs verwijderen, publicatiestatus/autorisatiebeleid vastleggen en fail-fast versus fallback expliciet beslissen.
+
 ## 18k — Volledige acceptatietest
 Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één andere geautoriseerde cursus indien beschikbaar. Test lege modules, lange titels, ontbrekende content, meerdere bijlagen, verschillende publicatiestatussen en grote cursussen. Controleer PDF-visueel, TOC-links, nummering, statistieken, bestandsgrootte, runtime en foutmeldingen. Documenteer resultaten, beperkingen en releasebesluit. Quiz en ExternalTool zijn nog niet getest in huidige cursus; toekomstige ondersteuning bij voorkeur veilige Canvas-link, geen quizvragen/antwoorden of externe toolinhoud exporteren zonder apart besluit.
 
@@ -48,4 +54,4 @@ Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één a
 Na stabiele exportengine: scheid CLI/testharnas van herbruikbare exportservice; ontwerp LTI 1.3 OIDC-login, launch JWT-validatie (issuer, audience, nonce, state, deployment, expiry), JWKS/keybeheer, sessies en rolcontrole. REST API-toegang afzonderlijk via goedgekeurde OAuth/scopes; geen persoonlijke token. Bepaal publicatie-/rechtenbeleid, exportinstellingen, opslag/retentie, job queue, limieten, observability, toegankelijkheid, beheer en hosting (Proxmox is eerder genoemd als mogelijkheid, niet vastgesteld). Stem af met functioneel beheer, informatiebeveiliging en Canvas-beheerder. Geen productie-uitrol zonder toestemming en acceptatie.
 
 ## Startprompt voor OpenCode
-Lees AGENTS.md, PROJECT_CONTEXT.md en ROADMAP.md. Inspecteer de actuele lokale repository en bestaande tests. We hebben 18j.7 geaccepteerd. Start uitsluitend na expliciete opdracht met 18j.8: beveiliging en foutafhandeling. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de afgebakende wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.
+Lees AGENTS.md, PROJECT_CONTEXT.md en ROADMAP.md. Inspecteer de actuele lokale repository en bestaande tests. We hebben 18j.8a geaccepteerd; 18j.8 is nog niet volledig afgerond. Start uitsluitend na expliciete opdracht met de volgende afgebakende beveiligingseenheid. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.

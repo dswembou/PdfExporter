@@ -5,6 +5,7 @@ import createDOMPurify from "dompurify";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { embedCanvasImages } from "./canvasImages.js";
+import { createCanvasApiClient } from "./canvasApiClient.js";
 import { getPdfLinkDestinations } from "./pdfPageMapper.js";
 import { getCanvasAssignment } from "./canvasAssignments.js";
 
@@ -117,25 +118,12 @@ if (!baseUrl || !token || !courseId) {
 }
 
 const canvasOrigin = new URL(baseUrl).origin;
+const canvasApi = createCanvasApiClient(baseUrl, token);
 const coursePath =
   `/api/v1/courses/${encodeURIComponent(courseId)}`;
 
 async function canvasGet<T>(apiPath: string): Promise<T> {
-  const response = await fetch(
-    new URL(apiPath, canvasOrigin),
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json"
-      }
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error(`Canvas API-fout: ${response.status}`);
-  }
-
-  return response.json() as Promise<T>;
+  return canvasApi.getJson<T>(apiPath);
 }
 
 function getCanvasDiscussion(discussionId: number): Promise<CanvasDiscussion> {
@@ -143,35 +131,7 @@ function getCanvasDiscussion(discussionId: number): Promise<CanvasDiscussion> {
 }
 
 async function fetchAll<T>(apiPath: string): Promise<T[]> {
-  const results: T[] = [];
-  const firstUrl = new URL(apiPath, canvasOrigin);
-  firstUrl.searchParams.set("per_page", "100");
-
-  let nextUrl: string | null = firstUrl.toString();
-
-  while (nextUrl) {
-    const response: Response = await fetch(nextUrl, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json"
-      }
-    });
-
-    if (!response.ok) {
-      throw new Error(`Canvas API-fout: ${response.status}`);
-    }
-
-    const data = await response.json() as T[];
-    results.push(...data);
-
-    const nextLink: string | undefined = response.headers.get("link")
-      ?.split(",")
-      .find((link: string) => /rel="next"/.test(link));
-
-    nextUrl = nextLink?.match(/<([^>]+)>/)?.[1] ?? null;
-  }
-
-  return results;
+  return canvasApi.getAll<T>(apiPath);
 }
 
 function escapeHtml(text: string): string {
