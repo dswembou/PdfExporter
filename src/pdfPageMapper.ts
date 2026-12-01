@@ -6,21 +6,55 @@ export interface PdfLinkDestination {
   targetPage: number;
   x: number;
   y: number;
+  width: number;
+}
+
+export interface PdfLinkDestinationOptions {
+  requireTocMarkers?: boolean;
+  markerStartRatio?: number;
+  markerMaxWidthRatio?: number;
 }
 
 export async function getPdfLinkDestinations(
   pdfBuffer: Uint8Array,
-  expectedLinks: number
+  expectedLinks: number,
+  options: PdfLinkDestinationOptions = {}
 ): Promise<PdfLinkDestination[]> {
 
+  if (!Number.isInteger(expectedLinks) || expectedLinks < 0) {
+    throw new Error("Ongeldig verwacht aantal TOC-links.");
+  }
+
+  if (expectedLinks === 0) {
+    return [];
+  }
+
+  const {
+    requireTocMarkers = false,
+    markerStartRatio = 0.8,
+    markerMaxWidthRatio = 0.12
+  } = options;
+
+  if (
+    !Number.isFinite(markerStartRatio) ||
+    !Number.isFinite(markerMaxWidthRatio) ||
+    markerStartRatio <= 0 ||
+    markerStartRatio >= 1 ||
+    markerMaxWidthRatio <= 0 ||
+    markerMaxWidthRatio >= 1
+  ) {
+    throw new Error("Ongeldige TOC-markerconfiguratie.");
+  }
+
   const loadingTask = getDocument({
-  ...pdfJsConfig,
-  data: new Uint8Array(pdfBuffer)
-});
+    ...pdfJsConfig,
+    data: new Uint8Array(pdfBuffer)
+  });
 
   const pdf = await loadingTask.promise;
 
-  const results: PdfLinkDestination[] = [];
+  const allLinks: PdfLinkDestination[] = [];
+  const markerLinks: PdfLinkDestination[] = [];
 
   try {
     // De eerste pagina is het voorblad.
@@ -33,6 +67,12 @@ export async function getPdfLinkDestinations(
     ) {
       const page = await pdf.getPage(pageNumber);
       const annotations = await page.getAnnotations();
+      const [pageLeft, , pageRight] = page.view;
+      const pageWidth = pageRight - pageLeft;
+      const markerStart =
+        pageLeft + pageWidth * markerStartRatio;
+      const markerMaxWidth =
+        pageWidth * markerMaxWidthRatio;
 
       const pageLinks: PdfLinkDestination[] = [];
 
@@ -69,7 +109,8 @@ export async function getPdfLinkDestinations(
           sourcePage: pageNumber,
           targetPage: pageIndex + 1,
           x: rect[0],
-          y: rect[3]
+          y: rect[3],
+          width: Math.abs(rect[2] - rect[0])
         });
       }
 
@@ -82,20 +123,44 @@ export async function getPdfLinkDestinations(
         return a.x - b.x;
       });
 
-      results.push(...pageLinks);
+      allLinks.push(...pageLinks);
 
-      if (results.length >= expectedLinks) {
+      // De vaste paginanummer-link staat als enige TOC-link in
+      // de smalle rechterkolom. Titelregels mogen daardoor zonder
+      // dubbeltelling over meerdere PDF-annotaties afbreken.
+      markerLinks.push(
+        ...pageLinks.filter(
+          link =>
+            link.x >= markerStart &&
+            link.width > 0 &&
+            link.width <= markerMaxWidth
+        )
+      );
+
+      if (markerLinks.length >= expectedLinks) {
         break;
       }
     }
 
-    if (results.length !== expectedLinks) {
+    if (markerLinks.length === expectedLinks) {
+      return markerLinks;
+    }
+
+    if (requireTocMarkers) {
       throw new Error(
-        `Verwacht: ${expectedLinks} links, gevonden: ${results.length}`
+        `Verwacht: ${expectedLinks} TOC-markers, gevonden: ${markerLinks.length}`
       );
     }
 
-    return results;
+    // Compatibiliteit met oudere PDF's zonder afzonderlijke
+    // paginanummer-markers.
+    if (allLinks.length < expectedLinks) {
+      throw new Error(
+        `Verwacht: ${expectedLinks} links, gevonden: ${allLinks.length}`
+      );
+    }
+
+    return allLinks.slice(0, expectedLinks);
 
   } finally {
     await loadingTask.destroy();

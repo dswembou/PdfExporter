@@ -322,15 +322,17 @@ async function main() {
       new Map<string, number>();
 
     for (const [moduleIndex, module] of modules.entries()) {
-        tocEntries.push(`
-          <li class="toc-chapter">
-            <a href="#chapter-${moduleIndex + 1}">
-              ${moduleIndex + 1}. ${escapeHtml(module.name)}
-            </a>
-            <span class="toc-dots"></span>
+      tocEntries.push(`
+        <li class="toc-chapter">
+          <a href="#chapter-${moduleIndex + 1}">
+            ${moduleIndex + 1}. ${escapeHtml(module.name)}
+          </a>
+          <span class="toc-dots"></span>
+          <a class="toc-page-link" href="#chapter-${moduleIndex + 1}">
             <span class="toc-page">000</span>
-          </li>
-        `);
+          </a>
+        </li>
+      `);
       console.log(
         `\nModule ${moduleIndex + 1}: ${module.name}`
       );
@@ -428,7 +430,9 @@ async function main() {
                 ${itemNumber} ${escapeHtml(canvasPage.title)}
               </a>
               <span class="toc-dots"></span>
-              <span class="toc-page">000</span>
+              <a class="toc-page-link" href="#${anchorId}">
+                <span class="toc-page">000</span>
+              </a>
             </li>
           `);
 
@@ -492,7 +496,9 @@ async function main() {
                 [Opdracht]
               </a>
               <span class="toc-dots"></span>
-              <span class="toc-page">000</span>
+              <a class="toc-page-link" href="#${anchorId}">
+                <span class="toc-page">000</span>
+              </a>
             </li>
           `);
 
@@ -534,7 +540,9 @@ async function main() {
                 ${itemNumber} ${escapeHtml(discussion.title)} [${label}]
               </a>
               <span class="toc-dots"></span>
-              <span class="toc-page">000</span>
+              <a class="toc-page-link" href="#${anchorId}">
+                <span class="toc-page">000</span>
+              </a>
             </li>
           `);
 
@@ -575,7 +583,9 @@ async function main() {
 
               <span class="toc-dots"></span>
 
-              <span class="toc-page">000</span>
+              <a class="toc-page-link" href="#${anchorId}">
+                <span class="toc-page">000</span>
+              </a>
 
             </li>
           `);
@@ -661,7 +671,9 @@ async function main() {
             <li class="toc-lesson toc-file">
               <a href="#${anchorId}">${itemNumber} ${escapeHtml(item.title)} [${label}]</a>
               <span class="toc-dots"></span>
-              <span class="toc-page">000</span>
+              <a class="toc-page-link" href="#${anchorId}">
+                <span class="toc-page">000</span>
+              </a>
             </li>
           `);
           lessons.push(`
@@ -690,7 +702,9 @@ async function main() {
             ${escapeHtml(pending.appendix.file.display_name)}
           </a>
           <span class="toc-dots"></span>
-          <span class="toc-page">000</span>
+          <a class="toc-page-link" href="#${pending.appendix.anchorId}">
+            <span class="toc-page">000</span>
+          </a>
         </li>
       `);
     }
@@ -813,9 +827,17 @@ async function main() {
             border-bottom: 1px dotted #999;
           }
 
-          .toc-page {
+          .toc li .toc-page-link {
             flex: 0 0 45px;
+            display: block;
             text-align: right;
+            font-style: normal;
+            color: #222;
+            white-space: nowrap;
+          }
+
+          .toc-page {
+            display: block;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
           }
@@ -901,7 +923,8 @@ async function main() {
 
       const destinations = await getPdfLinkDestinations(
         draftPdf,
-        tocEntries.length
+        tocEntries.length,
+        { requireTocMarkers: true }
       );
 
       const pageNumbers = destinations.map(
@@ -954,7 +977,8 @@ async function main() {
 
       const finalDestinations = await getPdfLinkDestinations(
         correctedPdf,
-        tocEntries.length
+        tocEntries.length,
+        { requireTocMarkers: true }
       );
 
       const isValid = finalDestinations.every(
@@ -1007,7 +1031,8 @@ async function main() {
 
       const mergedDestinations = await getPdfLinkDestinations(
         pdf,
-        tocEntries.length
+        tocEntries.length,
+        { requireTocMarkers: true }
       );
       const finalLinksAreCorrect = mergedDestinations.every(
         (destination, index) =>

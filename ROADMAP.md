@@ -1,6 +1,6 @@
 # Roadmap — Canvas PDF Exporter
 
-Status overdracht: 1 december 2026. Gebruiker heeft 18j.6 expliciet geaccepteerd. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
+Status overdracht: 1 december 2026. Gebruiker heeft 18j.7 expliciet geaccepteerd. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
 
 ## Afgerond
 - [x] 18j.1 Back-up en inventarisatie
@@ -9,6 +9,7 @@ Status overdracht: 1 december 2026. Gebruiker heeft 18j.6 expliciet geaccepteerd
 - [x] 18j.4 Afbeeldingsbestanden en bestandsverwijzingen
 - [x] 18j.5 Reguliere en beoordeelde Canvas-discussies
 - [x] 18j.6 PDF-bijlagen
+- [x] 18j.7 Definitieve TOC en paginanummering
 
 ## 18j.6 — PDF-bijlagen (AFGEROND EN GEACCEPTEERD)
 Geaccepteerd op 1 december 2026. Acceptatie-export: 80 van 80 module-items verwerkt, 103 TOC-items, 1 PDF-bijlage met 4 ingevoegde bronpagina's, 216 uiteindelijke pagina's en 108 geldige interne links zonder ongeldige links of dubbele footers.
@@ -32,7 +33,9 @@ Doel: PDF-module-items niet alleen linken maar daadwerkelijk opnemen achteraan h
 - Bij ongewijzigde testcursus: 24 modules, 68 Page, 3 Assignment, 2 SubHeader, 1 ExternalUrl, 1 afbeeldingsbestand, 2 gewone bestandsverwijzingen, 1 PDF-bijlage-item, 1 reguliere en 1 beoordeelde discussie. 80 verwerkt, 0 overgeslagen. 103 TOC-items bij gekozen dubbele vermelding (102 bestaande + 1 bijlagecover). 1 bijlage, 4 ingevoegde bronpagina's plus 1 cover. Totaal PDF-pagina's niet hardcoderen.
 - Geen dubbele footers of misleidende paginanummers; eventuele resterende algemene nummeringsbeperkingen expliciet melden.
 
-## 18j.7 — Definitieve TOC en paginanummering
+## 18j.7 — Definitieve TOC en paginanummering (AFGEROND EN GEACCEPTEERD)
+Geaccepteerd op 1 december 2026. Acceptatie-export: 103 TOC-items robuust gemapt via afzonderlijke paginanummer-markers, 216 uiteindelijke pagina's en 211 geldige interne links zonder gemelde ongeldige links. Lange titels, een TOC over meerdere pagina's, gewone interne inhoudslinks, meerdere bijlagen, verschillende paginaformaten en rotaties zijn in gerichte regressietests gevalideerd.
+
 Maak mapping onafhankelijk van afgebroken titels en interne links buiten de TOC. Overweeg één vaste, enkelregelige meetlink per TOC-entry met herkenbare positie; controleer echte annotaties en voorkom dubbeltelling. Gebruik twee-pass render, bepaal basis-coverposities, bereken final mapping met createPdfPagePositionMap, vul definitieve nummers, controleer dat basis-layout stabiel blijft, merge, voeg één doorlopende footer toe, valideer alle links én zichtbare nummers. Test lange titels, meerdere bijlagen, A4/landscape/A3/A5, rotaties 90/180/270, TOC over meerdere pagina's, geen bijlagen, links naar hoofdstukken en bijlagen. Controleer semantische bestemmingen en regressies. Wacht acceptatie.
 
 ## 18j.8 — Beveiliging en foutafhandeling
@@ -45,4 +48,4 @@ Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één a
 Na stabiele exportengine: scheid CLI/testharnas van herbruikbare exportservice; ontwerp LTI 1.3 OIDC-login, launch JWT-validatie (issuer, audience, nonce, state, deployment, expiry), JWKS/keybeheer, sessies en rolcontrole. REST API-toegang afzonderlijk via goedgekeurde OAuth/scopes; geen persoonlijke token. Bepaal publicatie-/rechtenbeleid, exportinstellingen, opslag/retentie, job queue, limieten, observability, toegankelijkheid, beheer en hosting (Proxmox is eerder genoemd als mogelijkheid, niet vastgesteld). Stem af met functioneel beheer, informatiebeveiliging en Canvas-beheerder. Geen productie-uitrol zonder toestemming en acceptatie.
 
 ## Startprompt voor OpenCode
-Lees AGENTS.md, PROJECT_CONTEXT.md en ROADMAP.md. Inspecteer de actuele lokale repository en bestaande tests. We hebben 18j.5 geaccepteerd. Start uitsluitend met 18j.6: PDF-bijlagen integreren in de bestaande exportengine. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de afgebakende wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.
+Lees AGENTS.md, PROJECT_CONTEXT.md en ROADMAP.md. Inspecteer de actuele lokale repository en bestaande tests. We hebben 18j.7 geaccepteerd. Start uitsluitend na expliciete opdracht met 18j.8: beveiliging en foutafhandeling. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de afgebakende wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.

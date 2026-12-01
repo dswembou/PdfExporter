@@ -114,9 +114,17 @@ function createHtml(): string {
           border-bottom: 1px dotted #999;
         }
 
-        .toc-page {
+        .toc-page-link {
           flex: 0 0 50px;
+          display: block;
           text-align: right;
+          color: #222;
+          text-decoration: none;
+          white-space: nowrap;
+        }
+
+        .toc-page {
+          display: block;
           font-variant-numeric: tabular-nums;
           white-space: nowrap;
         }
@@ -159,7 +167,9 @@ function createHtml(): string {
 
               <span class="toc-dots"></span>
 
-              <span class="toc-page">000</span>
+              <a class="toc-page-link" href="#${entry.id}">
+                <span class="toc-page">000</span>
+              </a>
             </li>
           `).join("\n")}
 
@@ -338,7 +348,8 @@ async function main() {
     const originalDestinations =
       await getPdfLinkDestinations(
         draftPdf,
-        tocEntries.length
+        tocEntries.length,
+        { requireTocMarkers: true }
       );
 
     const originalPageNumbers =
@@ -452,7 +463,8 @@ async function main() {
     const correctedDestinations =
       await getPdfLinkDestinations(
         correctedPdf,
-        tocEntries.length
+        tocEntries.length,
+        { requireTocMarkers: true }
       );
 
     const correctedPageNumbers =
@@ -541,7 +553,8 @@ async function main() {
     const finalDestinations =
       await getPdfLinkDestinations(
         finalPdf,
-        tocEntries.length
+        tocEntries.length,
+        { requireTocMarkers: true }
       );
 
     const actualPageNumbers =
@@ -604,7 +617,7 @@ async function main() {
 
     assert.equal(
       validation.totalInternalLinks,
-      5
+      tocEntries.length * 2 + 2
     );
 
     assert.equal(validation.invalidLinks, 0);
