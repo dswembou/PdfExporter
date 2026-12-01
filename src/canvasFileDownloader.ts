@@ -1,17 +1,66 @@
 
 import type { CanvasFile } from "./canvasFiles.js";
 
-const MAX_FILE_SIZE = 25 * 1024 * 1024;
-const MAX_REDIRECTS = 3;
-const DOWNLOAD_TIMEOUT = 30_000;
+const DEFAULT_MAX_FILE_SIZE = 25 * 1024 * 1024;
+const DEFAULT_MAX_REDIRECTS = 3;
+const DEFAULT_DOWNLOAD_TIMEOUT = 30_000;
 
-export async function downloadCanvasFile(
+export interface CanvasFileDownloadOptions {
+  maxBytes?: number;
+  maxRedirects?: number;
+  timeoutMs?: number;
+  expectedContentTypes?: readonly string[];
+  validateSignature?: boolean;
+  fetchImpl?: typeof fetch;
+}
+
+export interface DownloadedCanvasFile {
+  bytes: Uint8Array;
+  contentType: string;
+}
+
+function normalizeContentType(value: string): string {
+  return value.toLowerCase().split(";")[0].trim();
+}
+
+function requirePositiveInteger(
+  value: number,
+  name: string
+): number {
+  if (!Number.isInteger(value) || value < 1) {
+    throw new Error(`Ongeldige downloadlimiet: ${name}.`);
+  }
+
+  return value;
+}
+
+export async function downloadCanvasFileWithMetadata(
   file: CanvasFile,
   baseUrl: string,
-  token: string
-): Promise<Uint8Array> {
+  token: string,
+  options: CanvasFileDownloadOptions = {}
+): Promise<DownloadedCanvasFile> {
 
   const canvasOrigin = new URL(baseUrl).origin;
+  const maxBytes = requirePositiveInteger(
+    options.maxBytes ?? DEFAULT_MAX_FILE_SIZE,
+    "maxBytes"
+  );
+  const maxRedirects = requirePositiveInteger(
+    options.maxRedirects ?? DEFAULT_MAX_REDIRECTS,
+    "maxRedirects"
+  );
+  const timeoutMs = requirePositiveInteger(
+    options.timeoutMs ?? DEFAULT_DOWNLOAD_TIMEOUT,
+    "timeoutMs"
+  );
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const expectedContentTypes = (
+    options.expectedContentTypes ??
+    [file["content-type"]]
+  ).map(normalizeContentType);
+  const validateSignature =
+    options.validateSignature ?? true;
 
   const allowedDownloadHosts = new Set([
     new URL(canvasOrigin).hostname,
@@ -39,21 +88,28 @@ export async function downloadCanvasFile(
     throw new Error("Geen download-URL beschikbaar.");
   }
 
-  if (file.size > MAX_FILE_SIZE) {
+  if (
+    !Number.isSafeInteger(file.size) ||
+    file.size < 0
+  ) {
+    throw new Error("Ongeldige bestandsgrootte in Canvas-metadata.");
+  }
+
+  if (file.size > maxBytes) {
     throw new Error(
-      "Bestand overschrijdt de limiet van 25 MB."
+      "Bestand overschrijdt de downloadlimiet."
     );
   }
 
   let currentUrl = new URL(file.url);
 
   const signal = AbortSignal.timeout(
-    DOWNLOAD_TIMEOUT
+    timeoutMs
   );
 
   for (
     let redirectCount = 0;
-    redirectCount <= MAX_REDIRECTS;
+    redirectCount <= maxRedirects;
     redirectCount++
   ) {
 
@@ -98,11 +154,23 @@ export async function downloadCanvasFile(
       headers.Authorization = `Bearer ${token}`;
     }
 
-    const response = await fetch(currentUrl, {
-      headers,
-      redirect: "manual",
-      signal
-    });
+    let response: Response;
+
+    try {
+      response = await fetchImpl(currentUrl, {
+        headers,
+        redirect: "manual",
+        signal
+      });
+    } catch {
+      if (signal.aborted) {
+        throw new Error(
+          "Download heeft de tijdslimiet overschreden."
+        );
+      }
+
+      throw new Error("Downloadrequest mislukt.");
+    }
 
     // Redirects handmatig verwerken.
 
@@ -122,7 +190,7 @@ export async function downloadCanvasFile(
         );
       }
 
-      if (redirectCount === MAX_REDIRECTS) {
+      if (redirectCount === maxRedirects) {
         throw new Error(
           "Maximaal aantal redirects bereikt."
         );
@@ -145,11 +213,25 @@ export async function downloadCanvasFile(
       );
     }
 
+    const contentType = normalizeContentType(
+      response.headers.get("content-type") ?? ""
+    );
+
+    if (
+      !contentType ||
+      !expectedContentTypes.includes(contentType)
+    ) {
+      await response.body?.cancel();
+      throw new Error(
+        "Download heeft een onverwacht MIME-type."
+      );
+    }
+
     const contentLength = Number(
       response.headers.get("content-length") ?? 0
     );
 
-    if (contentLength > MAX_FILE_SIZE) {
+    if (contentLength > maxBytes) {
 
       await response.body?.cancel();
 
@@ -182,7 +264,7 @@ export async function downloadCanvasFile(
 
         totalBytes += value.byteLength;
 
-        if (totalBytes > MAX_FILE_SIZE) {
+        if (totalBytes > maxBytes) {
           throw new Error(
             "Download afgebroken: bestand te groot."
           );
@@ -212,10 +294,38 @@ export async function downloadCanvasFile(
       offset += chunk.byteLength;
     }
 
-    return result;
+    if (
+      validateSignature &&
+      !hasSignatureForMimeType(result, contentType)
+    ) {
+      throw new Error(
+        "Downloadinhoud komt niet overeen met het MIME-type."
+      );
+    }
+
+    return {
+      bytes: result,
+      contentType
+    };
   }
 
   throw new Error("Bestand kon niet worden gedownload.");
+}
+
+export async function downloadCanvasFile(
+  file: CanvasFile,
+  baseUrl: string,
+  token: string,
+  options: CanvasFileDownloadOptions = {}
+): Promise<Uint8Array> {
+  return (
+    await downloadCanvasFileWithMetadata(
+      file,
+      baseUrl,
+      token,
+      options
+    )
+  ).bytes;
 }
 
 export function hasPdfSignature(
@@ -227,4 +337,69 @@ export function hasPdfSignature(
   );
 
   return header === "%PDF-";
+}
+
+export function hasImageSignature(
+  bytes: Uint8Array,
+  contentType: string
+): boolean {
+  const mimeType = normalizeContentType(contentType);
+
+  if (mimeType === "image/jpeg") {
+    return (
+      bytes.length >= 3 &&
+      bytes[0] === 0xff &&
+      bytes[1] === 0xd8 &&
+      bytes[2] === 0xff
+    );
+  }
+
+  if (mimeType === "image/png") {
+    const pngSignature = [
+      0x89, 0x50, 0x4e, 0x47,
+      0x0d, 0x0a, 0x1a, 0x0a
+    ];
+
+    return pngSignature.every(
+      (value, index) => bytes[index] === value
+    );
+  }
+
+  if (mimeType === "image/gif") {
+    const header = new TextDecoder().decode(
+      bytes.subarray(0, 6)
+    );
+
+    return header === "GIF87a" || header === "GIF89a";
+  }
+
+  if (mimeType === "image/webp") {
+    const riff = new TextDecoder().decode(
+      bytes.subarray(0, 4)
+    );
+    const webp = new TextDecoder().decode(
+      bytes.subarray(8, 12)
+    );
+
+    return riff === "RIFF" && webp === "WEBP";
+  }
+
+  return false;
+}
+
+export function hasSignatureForMimeType(
+  bytes: Uint8Array,
+  contentType: string
+): boolean {
+  const mimeType = normalizeContentType(contentType);
+
+  if (mimeType === "application/pdf") {
+    return hasPdfSignature(bytes);
+  }
+
+  if (mimeType.startsWith("image/")) {
+    return hasImageSignature(bytes, mimeType);
+  }
+
+  return false;
 }
