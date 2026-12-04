@@ -1,6 +1,6 @@
 # 18j.8d — Publicatie- en toegangspolicy
 
-Status: geïmplementeerd; acceptatie nog open.
+Status: afgerond en expliciet geaccepteerd op 4 december 2026 voor het lokale prototype.
 Scope: centrale lokale exportengine `src/testIntegratedCoursePdf.ts` en haar
 afbeeldingsverwerking. Historische exportprototypes zijn geen productie-entrypoints.
 
@@ -147,4 +147,4 @@ in git.
   gecontroleerd: de ongepubliceerde instructiemodule ontbreekt.
 - `git diff --check` geslaagd; `output/example.png` en `.env.local` worden
   genegeerd, `.env.example` niet. Geen secrets, uitvoer of `dist/` getrackt.
-- Geen Canvas-mutaties uitgevoerd. `ROADMAP.md` blijft ongewijzigd tot acceptatie.
+- Geen Canvas-mutaties uitgevoerd. De expliciete acceptatie is in `ROADMAP.md` vastgelegd.

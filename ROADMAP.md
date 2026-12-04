@@ -1,6 +1,6 @@
 # Roadmap — Canvas PDF Exporter
 
-Status overdracht: 4 december 2026. De exports van 18k, de typecheck-/ESM-correctie en de Canvas-bannerverbetering zijn expliciet geaccepteerd. Algemene typecheck en build slagen; geen productiegoedkeuring. De geïmplementeerde policy-stap 18j.8d wacht nog op afzonderlijke acceptatie. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
+Status overdracht: 4 december 2026. De exports van 18k, de typecheck-/ESM-correctie, de Canvas-bannerverbetering en de publicatie-/toegangspolicy van 18j.8d zijn expliciet geaccepteerd. 18j.8 is afgerond voor het lokale prototype. Algemene typecheck en build slagen; productie-export blijft geblokkeerd en is niet goedgekeurd. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
 
 ## Afgerond
 - [x] 18j.1 Back-up en inventarisatie
@@ -13,6 +13,8 @@ Status overdracht: 4 december 2026. De exports van 18k, de typecheck-/ESM-correc
 - [x] 18j.8a Veilige Canvas-API-laag
 - [x] 18j.8b HTML-sanitization, veilige logs en browserisolatie
 - [x] 18j.8c Veilige downloads, MIME/signaturen en fallback
+- [x] 18j.8d Publicatie- en toegangspolicy
+- [x] 18j.8 Beveiliging en foutafhandeling lokaal prototype
 - [x] 18k Acceptatie-exports lokaal prototype (met vastgelegde beperkingen)
 - [x] Vervolg op 18k: algemene typecheck en ESM-moduleconfiguratie
 - [x] Canvas-bannerprint: uitsnede en tekstoverlay
@@ -44,7 +46,9 @@ Geaccepteerd op 1 december 2026. Acceptatie-export: 103 TOC-items robuust gemapt
 
 Maak mapping onafhankelijk van afgebroken titels en interne links buiten de TOC. Overweeg één vaste, enkelregelige meetlink per TOC-entry met herkenbare positie; controleer echte annotaties en voorkom dubbeltelling. Gebruik twee-pass render, bepaal basis-coverposities, bereken final mapping met createPdfPagePositionMap, vul definitieve nummers, controleer dat basis-layout stabiel blijft, merge, voeg één doorlopende footer toe, valideer alle links én zichtbare nummers. Test lange titels, meerdere bijlagen, A4/landscape/A3/A5, rotaties 90/180/270, TOC over meerdere pagina's, geen bijlagen, links naar hoofdstukken en bijlagen. Controleer semantische bestemmingen en regressies. Wacht acceptatie.
 
-## 18j.8 — Beveiliging en foutafhandeling
+## 18j.8 — Beveiliging en foutafhandeling (AFGEROND EN GEACCEPTEERD, LOKAAL PROTOTYPE)
+Afgesloten op 4 december 2026 na expliciete acceptatie van de verwerking van gepubliceerde inhoud (18j.8d). Dit betreft de lokale exportengine; productieautorisatie via goedgekeurde OAuth/API-toegang en eventuele LTI-integratie blijven een aparte toekomstige fase. Geen productiegoedkeuring.
+
 Audit API-origin en redirectbeleid, pagination, timeouts, streaminglimieten, downloadhostbeleid/SSRF, MIME/signatuur, sanitization voor en na transformaties, browsernetwerk en scripts, signed URL/verifier-lekkage, veilige logs, secrets/gitignore, publicatiestatus en autorisatie. Test ontbrekende IDs, 401/403/404/429/5xx, corrupte/versleutelde PDF, te grote bestanden, unsupported MIME, ontbrekende afbeeldingen en netwerkproblemen. Beslis expliciet fail-fast versus fallback; geen stil dataverlies. Geen persoonsgegevens of studentreacties. Test met mocks/fixtures en geautoriseerde data. Geen productieclaim zonder review.
 
 ### 18j.8a — Veilige Canvas-API-laag (AFGEROND EN GEACCEPTEERD)
@@ -56,9 +60,10 @@ Geaccepteerd op 1 december 2026. Canvas-HTML wordt vóór en na afbeeldingstrans
 ### 18j.8c — Veilige downloads, MIME/signaturen en fallback (AFGEROND EN GEACCEPTEERD)
 Geaccepteerd op 4 december 2026. Afbeeldingen en PDF's gebruiken dezelfde begrensde streamingdownloader met MIME-/signatuurcontrole, gecontroleerde redirects en bearer-token uitsluitend naar de Canvas-origin. Niet-beschikbare afbeeldingen krijgen een placeholder; ongeldige of niet-downloadbare PDF's krijgen een stabiele Canvas-verwijzing, met expliciete waarschuwingen en aparte fallbacktellers. 32 lokale controles, gerichte typecheck, downloader-/renderer-/bijlageregressies en de volledige export zijn geslaagd: 80 van 80 module-items, 103 TOC-items, 216 pagina's, 211 geldige interne links en nul afbeeldings-/PDF-fallbacks in de acceptatie-export. Signatuurcontrole is geen malwarecontrole.
 
-Openstaand binnen 18j.8: publicatiestatus/autorisatiebeleid vastleggen. Gekozen foutbeleid: veilige fallback met expliciete waarschuwing en statistiek — afbeelding wordt placeholder, ongeldige of niet-downloadbare PDF wordt gewone stabiele Canvas-verwijzing; geen stil dataverlies.
+Gekozen foutbeleid: veilige fallback met expliciete waarschuwing en statistiek — afbeelding wordt placeholder, ongeldige of niet-downloadbare PDF wordt gewone stabiele Canvas-verwijzing; geen stil dataverlies. Beleidsmatig geweigerde inhoud wordt niet als technische foutfallback opgenomen.
 
-18j.8d is inmiddels geïmplementeerd en getest, maar wacht nog op afzonderlijke acceptatie. Zie `EXPORT_POLICY.md`: standaard gepubliceerde/toegankelijke inhoud, begrensde ontwikkeluitzondering voor cursus 654 en geblokkeerde productie-export. De acceptatie van de bannerverbetering hieronder geldt niet automatisch als acceptatie van deze policy-stap.
+### 18j.8d — Publicatie- en toegangspolicy (AFGEROND EN GEACCEPTEERD)
+Expliciet geaccepteerd op 4 december 2026. Zie `EXPORT_POLICY.md`: standaard gepubliceerde/toegankelijke inhoud, begrensde en zichtbare ontwikkeluitzondering voor cursus 654 en geblokkeerde productie-export. Typecheck, build, policy-/requestgrens-/PDF-fixtures en gerichte regressies geslaagd. Ontwikkelcursus 654 behoudt 216 pagina's en 103 TOC-items; standaardmodus weigert deze ongepubliceerde cursus. Cursus 723 sluit één ongepubliceerde module uit: 36 lessen, 42 TOC-items, 84 geldige interne links en nul fallbacks; 70 pagina's vóór en 62 pagina's na de afzonderlijk geaccepteerde bannercorrectie. Ontbrekende metadata en werkelijke toegangsweigeringen worden niet via de ontwikkeluitzondering omzeild.
 
 ## 18k — Volledige acceptatietest (EXPORTS GEACCEPTEERD, LOKAAL PROTOTYPE)
 Exports expliciet goedgekeurd op 4 december 2026. Cursus 654: 216 pagina's, 103 TOC-items, 211 geldige interne links. Cursus 723: 77 pagina's, 44 TOC-items, 92 geldige interne links. Beide exports hebben correcte definitieve footers, geen ongeldige interne links en nul fallbacks. 16 bestaande regressietests, nieuwe fixture-export en gerichte typecheck geslaagd. Zie `ACCEPTANCE_18k.md` voor controles en beperkingen. Algemene typecheck (26 meldingen), publicatiestatus/autorisatie en layoutpunten blijven open; geen productie-uitrol of impliciete afronding van 18j.8.
@@ -69,10 +74,10 @@ Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één a
 Geaccepteerd op 4 december 2026. De 26 eerdere compilerfouten zijn opgelost met een consistente ESM-/NodeNext-configuratie en kleine typecorrecties in historische tests. Geen bestanden uitgesloten of strikte controles versoepeld. `npm.cmd run typecheck` en `npm.cmd run build` slagen; `noEmitOnError` voorkomt nieuwe compileruitvoer bij fouten. Negen tests via tsx en zeven gebouwde tests slagen. Volledige gebouwde export: 216 pagina's, 103 TOC-items, 211 geldige interne links, alle 216 definitieve footers correct en nul fallbacks. Zie `MODULE_CONFIGURATION.md`. Hiermee is de typecheckbevinding uit het historische 18k-rapport gesloten; publicatiestatus/autorisatie en layoutpunten blijven open.
 
 ## Canvas-bannerprint (AFGEROND EN GEACCEPTEERD)
-Geaccepteerd op 4 december 2026. Het MBO Utrecht/Drieam-bannerpatroon krijgt een lokale printstijl: gecentreerde uitsnede en titeloverlay, zonder externe CSS/fonts of versoepeling van sanitization. Cursus 723: 36 lessen, 62 pagina's, 42 TOC-items, 84 geldige interne links en alle definitieve footers correct. Typecheck, build, bannertest en gerichte regressies geslaagd. Zie `CANVAS_PRINT_LAYOUT.md`. Overige thema-opmaak is niet automatisch pixelgelijk aan Canvas; 18j.8d blijft afzonderlijk ter acceptatie staan.
+Geaccepteerd op 4 december 2026. Het MBO Utrecht/Drieam-bannerpatroon krijgt een lokale printstijl: gecentreerde uitsnede en titeloverlay, zonder externe CSS/fonts of versoepeling van sanitization. Cursus 723: 36 lessen, 62 pagina's, 42 TOC-items, 84 geldige interne links en alle definitieve footers correct. Typecheck, build, bannertest en gerichte regressies geslaagd. Zie `CANVAS_PRINT_LAYOUT.md`. Overige thema-opmaak is niet automatisch pixelgelijk aan Canvas. De policy-stap 18j.8d is inmiddels eveneens expliciet geaccepteerd.
 
 ## Toekomstige fase — LTI 1.3 en productie
 Na stabiele exportengine: scheid CLI/testharnas van herbruikbare exportservice; ontwerp LTI 1.3 OIDC-login, launch JWT-validatie (issuer, audience, nonce, state, deployment, expiry), JWKS/keybeheer, sessies en rolcontrole. REST API-toegang afzonderlijk via goedgekeurde OAuth/scopes; geen persoonlijke token. Bepaal publicatie-/rechtenbeleid, exportinstellingen, opslag/retentie, job queue, limieten, observability, toegankelijkheid, beheer en hosting (Proxmox is eerder genoemd als mogelijkheid, niet vastgesteld). Stem af met functioneel beheer, informatiebeveiliging en Canvas-beheerder. Geen productie-uitrol zonder toestemming en acceptatie.
 
 ## Startprompt voor OpenCode
-Lees AGENTS.md, PROJECT_CONTEXT.md, ROADMAP.md, ACCEPTANCE_18k.md, MODULE_CONFIGURATION.md, EXPORT_POLICY.md en CANVAS_PRINT_LAYOUT.md. Inspecteer de actuele lokale repository en bestaande tests. De exports van 18k, de typecheck-/ESM-correctie en de bannerprint zijn geaccepteerd. 18j.8d is geïmplementeerd maar nog niet afzonderlijk geaccepteerd; productie is niet goedgekeurd. Start uitsluitend na expliciete opdracht met een volgende afgebakende stap. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.
+Lees AGENTS.md, PROJECT_CONTEXT.md, ROADMAP.md, ACCEPTANCE_18k.md, MODULE_CONFIGURATION.md, EXPORT_POLICY.md en CANVAS_PRINT_LAYOUT.md. Inspecteer de actuele lokale repository en bestaande tests. 18j.8 inclusief publicatie-/toegangspolicy, de exports van 18k, de typecheck-/ESM-correctie en de bannerprint zijn geaccepteerd voor het lokale prototype. Productie-export blijft geblokkeerd; productieautorisatie is toekomstig werk. Start uitsluitend na expliciete opdracht met een volgende afgebakende stap. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.

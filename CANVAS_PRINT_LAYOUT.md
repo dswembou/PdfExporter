@@ -1,7 +1,8 @@
 # Canvas-banner in de PDF
 
 Status: bannerverbetering expliciet geaccepteerd op 4 december 2026.
-Deze acceptatie sluit de afzonderlijke policy-stap 18j.8d niet automatisch af.
+De afzonderlijke policy-stap 18j.8d is inmiddels eveneens expliciet geaccepteerd;
+zie `EXPORT_POLICY.md`.
 
 ## Aanleiding en afbakening
 
