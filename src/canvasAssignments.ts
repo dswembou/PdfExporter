@@ -1,5 +1,6 @@
 
 import { createCanvasApiClient } from "./canvasApiClient.js";
+import type { CanvasAccessState } from "./canvasExportPolicy.js";
 
 export interface CanvasRubricRating {
   id: string;
@@ -18,7 +19,7 @@ export interface CanvasRubricCriterion {
   ignore_for_scoring?: boolean;
 }
 
-export interface CanvasAssignment {
+export interface CanvasAssignment extends CanvasAccessState {
   id: number;
   name: string;
   description: string | null;

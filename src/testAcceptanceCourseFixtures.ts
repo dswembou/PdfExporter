@@ -10,6 +10,7 @@ async function runFixture() {
   process.env.CANVAS_BASE_URL = "https://canvas.example.test";
   process.env.CANVAS_API_TOKEN = "synthetic-only";
   process.env.CANVAS_COURSE_ID = "1";
+  process.env.CANVAS_EXPORT_MODE = "published-only";
   globalThis.fetch = async (input, init) => {
     const url = new URL(String(input));
     assert.equal(url.origin, "https://canvas.example.test");
@@ -21,29 +22,32 @@ async function runFixture() {
     assert.equal(init?.redirect, "error");
     switch (url.pathname) {
       case "/api/v1/courses/1":
-        return Response.json({ id: 1, name: "Synthetische acceptatie", course_code: "FIXTURE" });
+        return Response.json({
+          id: 1, name: "Synthetische acceptatie", course_code: "FIXTURE",
+          workflow_state: "available"
+        });
       case "/api/v1/courses/1/modules":
         return Response.json([
           { id: 1, name: "Lege module", position: 1, published: true },
-          { id: 2, name: "Ongepubliceerde ontwikkelmodule", position: 2, published: false }
+          { id: 2, name: "Gepubliceerde fixturemodule", position: 2, published: true }
         ]);
       case "/api/v1/courses/1/modules/1/items":
         return Response.json([]);
       case "/api/v1/courses/1/modules/2/items":
         return Response.json([
           { id: 1, type: "Page", page_url: "lesson", position: 1,
-            title: "Lange les", published: false },
+            title: "Lange les", published: true },
           { id: 2, type: "File", content_id: 2, position: 2,
             title: "Corrupte PDF", published: true },
-          { id: 3, type: "Page", position: 3, title: "Ontbrekend pagina-ID" },
-          { id: 4, type: "Quiz", content_id: 4, position: 4, title: "Niet ondersteund" },
-          { id: 5, type: "ExternalTool", position: 5, title: "Niet ondersteund" }
+          { id: 3, type: "Page", position: 3, title: "Ontbrekend pagina-ID", published: true },
+          { id: 4, type: "Quiz", content_id: 4, position: 4, title: "Niet ondersteund", published: true },
+          { id: 5, type: "ExternalTool", position: 5, title: "Niet ondersteund", published: true }
         ]);
       case "/api/v1/courses/1/pages/lesson":
         return Response.json({
           title: "Een zeer lange lesnaam die over meerdere regels moet kunnen afbreken ".repeat(3),
           body: '<p>Synthetische les</p><img src="/files/404/preview">',
-          published: false
+          published: true
         });
       case "/api/v1/files/404":
         return new Response(null, { status: 404 });
@@ -51,6 +55,8 @@ async function runFixture() {
         return Response.json({
           id: 2, display_name: "corrupt.pdf", filename: "corrupt.pdf",
           "content-type": "application/pdf", size: 9,
+          locked: false, hidden: false,
+          locked_for_user: false, hidden_for_user: false,
           url: "https://canvas.example.test/files/2/download"
         });
       default:

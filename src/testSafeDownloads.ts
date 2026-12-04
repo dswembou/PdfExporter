@@ -16,7 +16,8 @@ const png = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const file = {
   id: 1, url: `${origin}/files/1/download?verifier=synthetic`,
   size: 0, "content-type": "application/pdf",
-  display_name: "test.pdf", filename: "test.pdf"
+  display_name: "test.pdf", filename: "test.pdf",
+  locked: false, hidden: false, locked_for_user: false, hidden_for_user: false
 } as CanvasFile;
 
 function response(bytes: Uint8Array = pdfHeader, mime = "application/pdf") {

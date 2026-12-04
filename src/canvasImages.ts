@@ -2,6 +2,10 @@ import { JSDOM } from "jsdom";
 import { createCanvasApiClient } from "./canvasApiClient.js";
 import type { CanvasFile } from "./canvasFiles.js";
 import { downloadCanvasFileWithMetadata } from "./canvasFileDownloader.js";
+import {
+  createCanvasExportPolicy,
+  type CanvasExportPolicy
+} from "./canvasExportPolicy.js";
 
 const MAX_IMAGES = 50;
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -11,6 +15,8 @@ export const IMAGE_CONTENT_TYPES = [
 
 export interface CanvasImageOptions {
   onFallback?: () => void;
+  onPolicyExcluded?: () => void;
+  policy?: CanvasExportPolicy;
 }
 
 export async function embedCanvasImages(
@@ -24,6 +30,8 @@ export async function embedCanvasImages(
     const document = dom.window.document;
     const images = [...document.querySelectorAll("img")];
     const apiClient = createCanvasApiClient(canvasBaseUrl, token);
+    const policy = options.policy ??
+      createCanvasExportPolicy(canvasBaseUrl, "", "published-only");
 
     for (const [index, image] of images.entries()) {
       const source = image.getAttribute("data-api-endpoint")
@@ -36,6 +44,14 @@ export async function embedCanvasImages(
         const file = await apiClient.getJson<CanvasFile>(
           `/api/v1/files/${fileId}`
         );
+        if (!policy.allowsFile(file, "embedded-image")) {
+          console.warn("Afbeelding uitgesloten door exportbeleid.");
+          image.replaceWith(document.createTextNode(
+            "[Afbeelding uitgesloten door exportbeleid]"
+          ));
+          options.onPolicyExcluded?.();
+          continue;
+        }
         const mime = (file["content-type"] ?? "")
           .toLowerCase().split(";")[0].trim();
         if (!IMAGE_CONTENT_TYPES.some(type => type === mime)) {

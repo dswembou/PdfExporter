@@ -3,8 +3,13 @@ import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { embedCanvasImages } from "./canvasImages.js";
+import { canvasPrintStyles } from "./canvasPrintStyles.js";
 import { loadPdfAppendix } from "./pdfAppendixLoader.js";
 import { createCanvasApiClient } from "./canvasApiClient.js";
+import {
+  createCanvasExportPolicy,
+  type CanvasAccessState
+} from "./canvasExportPolicy.js";
 import {
   containsSensitiveUrlParameters,
   createCanvasHtmlSanitizer
@@ -44,20 +49,20 @@ import {
 import { addPdfPageNumbers } from "./pdfPageNumbering.js";
 import { validatePdfInternalLinks } from "./pdfLinkValidator.js";
 
-interface CanvasCourse {
+interface CanvasCourse extends CanvasAccessState {
   id: number;
   name: string;
   course_code: string;
 }
 
-interface CanvasModule {
+interface CanvasModule extends CanvasAccessState {
   id: number;
   name: string;
   position: number;
   published: boolean;
 }
 
-interface CanvasModuleItem {
+interface CanvasModuleItem extends CanvasAccessState {
   id: number;
   title: string;
   type: string;
@@ -70,13 +75,13 @@ interface CanvasModuleItem {
   published: boolean;
 }
 
-interface CanvasPage {
+interface CanvasPage extends CanvasAccessState {
   title: string;
   body: string | null;
   published: boolean;
 }
 
-interface CanvasDiscussion {
+interface CanvasDiscussion extends CanvasAccessState {
   id: number;
   title: string;
   message: string | null;
@@ -117,6 +122,9 @@ if (!baseUrl || !token || !courseId) {
 
 const canvasOrigin = new URL(baseUrl).origin;
 const canvasApi = createCanvasApiClient(baseUrl, token);
+const exportPolicy = createCanvasExportPolicy(
+  baseUrl, courseId, process.env.CANVAS_EXPORT_MODE
+);
 const coursePath =
   `/api/v1/courses/${encodeURIComponent(courseId)}`;
 
@@ -233,19 +241,33 @@ function isSupportedModuleItem(
 }
 
 async function main() {
+  console.log(`Exportmodus: ${exportPolicy.mode}`);
+  if (exportPolicy.mode === "development-unpublished") {
+    console.warn("ONTWIKKELTEST: ongepubliceerde inhoud van cursus 654 kan worden opgenomen.");
+  }
   console.log("Canvas-cursus ophalen...");
 
   const course = await canvasGet<CanvasCourse>(
     coursePath
   );
 
+  if (!exportPolicy.allowsCourse(course)) {
+    throw new Error("Cursus niet toegestaan door publicatie-/toegangsbeleid; geen export geschreven.");
+  }
   console.log(`Cursus: ${course.name}`);
 
-  const modules = await fetchAll<CanvasModule>(
+  const allModules = await fetchAll<CanvasModule>(
     `${coursePath}/modules`
   );
 
-  modules.sort((a, b) => a.position - b.position);
+  const modules = allModules.filter(module =>
+    exportPolicy.allowsContent(module)
+  ).sort((a, b) => a.position - b.position);
+  const excludedModules = allModules.length - modules.length;
+  console.log(`Modules uitgesloten door beleid: ${excludedModules}`);
+  if (modules.length === 0) {
+    throw new Error("Geen modules toegestaan door exportbeleid; geen export geschreven.");
+  }
 
   console.log(`Aantal modules: ${modules.length}`);
 
@@ -266,8 +288,12 @@ async function main() {
     let totalPdfAppendixPages = 0;
     let imageFallbacks = 0;
     let pdfFallbacks = 0;
+    let policyExcludedItems = 0;
+    let policyExcludedImages = 0;
     const imageOptions = {
-      onFallback: () => { imageFallbacks++; }
+      onFallback: () => { imageFallbacks++; },
+      onPolicyExcluded: () => { policyExcludedImages++; },
+      policy: exportPolicy
     };
     let totalModuleItems = 0;
     let totalSkippedItems = 0;
@@ -311,12 +337,20 @@ async function main() {
           item.type,
           (moduleItemStatistics.get(item.type) ?? 0) + 1
         );
+        const excludeItem = () => {
+          policyExcludedItems++;
+          totalSkippedItems++;
+          console.warn("  Module-item uitgesloten door exportbeleid.");
+        };
+        if (!exportPolicy.allowsContent(item)) {
+          excludeItem();
+          continue;
+        }
         if (!isSupportedModuleItem(item)) {
           totalSkippedItems++;
           console.log(
             `  Overgeslagen [${item.type}]: ${item.title}`
           );
-
           continue;
         }
         // CANVAS-TUSSENKOP VERWERKEN
@@ -351,6 +385,11 @@ async function main() {
             `${coursePath}/pages/${encodeURIComponent(item.page_url)}`
           );
 
+          if (!exportPolicy.allowsContent(canvasPage)) {
+            excludeItem();
+            numberedItemIndex--;
+            continue;
+          }
           const sanitizedContent =
             htmlSanitizer.sanitizeBeforeEmbedding(
               canvasPage.body ?? ""
@@ -405,6 +444,11 @@ async function main() {
             item.content_id
           );
 
+          if (!exportPolicy.allowsContent(assignment)) {
+            excludeItem();
+            numberedItemIndex--;
+            continue;
+          }
           const sanitizedContent =
             htmlSanitizer.sanitizeBeforeEmbedding(
               assignment.description ?? ""
@@ -450,10 +494,20 @@ async function main() {
 
         else if (item.type === "Discussion" && item.content_id) {
           const discussion = await getCanvasDiscussion(item.content_id);
+          if (!exportPolicy.allowsContent(discussion)) {
+            excludeItem();
+            numberedItemIndex--;
+            continue;
+          }
           const assignment = discussion.assignment_id == null
             ? null
             : await getCanvasAssignment(baseUrl!, token!, courseId!, discussion.assignment_id);
 
+          if (assignment && !exportPolicy.allowsContent(assignment)) {
+            excludeItem();
+            numberedItemIndex--;
+            continue;
+          }
           const sanitizedContent =
             htmlSanitizer.sanitizeBeforeEmbedding(
               discussion.message ?? ""
@@ -546,6 +600,11 @@ async function main() {
         // CANVAS-BESTAND VERWERKEN
         else if (item.type === "File" && item.content_id) {
           const file = await getCanvasFile(baseUrl!, token!, courseId!, item.content_id);
+          if (!exportPolicy.allowsFile(file)) {
+            excludeItem();
+            numberedItemIndex--;
+            continue;
+          }
           const category = classifyCanvasFile(file);
           const mime = (file["content-type"] ?? "").toLowerCase().split(";")[0].trim();
           const canEmbed = category === "image" &&
@@ -726,6 +785,8 @@ async function main() {
             height: auto;
           }
 
+          ${canvasPrintStyles}
+
           table {
             width: 100%;
             border-collapse: collapse;
@@ -805,6 +866,9 @@ async function main() {
           <h1>${escapeHtml(course.name)}</h1>
           <p>${escapeHtml(course.course_code)}</p>
           <p>Canvas PDF Exporter</p>
+          ${exportPolicy.mode === "development-unpublished"
+            ? "<p>ONTWIKKELTEST — kan ongepubliceerde inhoud bevatten</p>"
+            : ""}
         </section>
 
         <section class="toc">
@@ -1040,6 +1104,8 @@ async function main() {
       console.log(`Ingevoegde bronpagina's: ${totalPdfAppendixPages}`);
       console.log(`Afbeeldingsfallbacks: ${imageFallbacks}`);
       console.log(`PDF-fallbacks: ${pdfFallbacks}`);
+      console.log(`Module-items uitgesloten door beleid: ${policyExcludedItems}`);
+      console.log(`Afbeeldingen uitgesloten door beleid: ${policyExcludedImages}`);
       console.log(`Oorspronkelijke PDF-pagina's: ${merged.originalPageCount}`);
       console.log(`Uiteindelijke PDF-pagina's: ${merged.totalPageCount}`);
       console.log(`Geldige interne links: ${linkValidation.validLinks}`);
