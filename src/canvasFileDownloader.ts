@@ -41,15 +41,27 @@ export async function downloadCanvasFileWithMetadata(
   options: CanvasFileDownloadOptions = {}
 ): Promise<DownloadedCanvasFile> {
 
-  const canvasOrigin = new URL(baseUrl).origin;
+  let base: URL;
+  try {
+    base = new URL(baseUrl);
+  } catch {
+    throw new Error("Ongeldige Canvas-basis-URL.");
+  }
+  if (
+    base.protocol !== "https:" || base.port ||
+    base.username || base.password
+  ) {
+    throw new Error("Onveilige Canvas-basis-URL.");
+  }
+  const canvasOrigin = base.origin;
   const maxBytes = requirePositiveInteger(
     options.maxBytes ?? DEFAULT_MAX_FILE_SIZE,
     "maxBytes"
   );
-  const maxRedirects = requirePositiveInteger(
-    options.maxRedirects ?? DEFAULT_MAX_REDIRECTS,
-    "maxRedirects"
-  );
+  const maxRedirects = options.maxRedirects ?? DEFAULT_MAX_REDIRECTS;
+  if (!Number.isInteger(maxRedirects) || maxRedirects < 0) {
+    throw new Error("Ongeldige downloadlimiet: maxRedirects.");
+  }
   const timeoutMs = requirePositiveInteger(
     options.timeoutMs ?? DEFAULT_DOWNLOAD_TIMEOUT,
     "timeoutMs"
@@ -101,7 +113,12 @@ export async function downloadCanvasFileWithMetadata(
     );
   }
 
-  let currentUrl = new URL(file.url);
+  let currentUrl: URL;
+  try {
+    currentUrl = new URL(file.url);
+  } catch {
+    throw new Error("Ongeldige download-URL.");
+  }
 
   const signal = AbortSignal.timeout(
     timeoutMs
@@ -196,10 +213,11 @@ export async function downloadCanvasFileWithMetadata(
         );
       }
 
-      currentUrl = new URL(
-        location,
-        currentUrl
-      );
+      try {
+        currentUrl = new URL(location, currentUrl);
+      } catch {
+        throw new Error("Ongeldig redirectadres.");
+      }
 
       continue;
     }
@@ -273,9 +291,15 @@ export async function downloadCanvasFileWithMetadata(
         chunks.push(value);
       }
 
+    } catch {
+      throw new Error(
+        signal.aborted
+          ? "Download heeft de tijdslimiet overschreden."
+          : "Downloadstream mislukt of bestand te groot."
+      );
     } finally {
 
-      await reader.cancel();
+      await reader.cancel().catch(() => undefined);
       reader.releaseLock();
     }
 

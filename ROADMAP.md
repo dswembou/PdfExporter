@@ -1,6 +1,6 @@
 # Roadmap — Canvas PDF Exporter
 
-Status overdracht: 1 december 2026. Gebruiker heeft 18j.8b expliciet geaccepteerd; 18j.8 is nog niet volledig afgerond. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
+Status overdracht: 4 december 2026. Gebruiker heeft 18j.8c expliciet geaccepteerd; 18j.8 is nog niet volledig afgerond. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
 
 ## Afgerond
 - [x] 18j.1 Back-up en inventarisatie
@@ -12,6 +12,7 @@ Status overdracht: 1 december 2026. Gebruiker heeft 18j.8b expliciet geaccepteer
 - [x] 18j.7 Definitieve TOC en paginanummering
 - [x] 18j.8a Veilige Canvas-API-laag
 - [x] 18j.8b HTML-sanitization, veilige logs en browserisolatie
+- [x] 18j.8c Veilige downloads, MIME/signaturen en fallback
 
 ## 18j.6 — PDF-bijlagen (AFGEROND EN GEACCEPTEERD)
 Geaccepteerd op 1 december 2026. Acceptatie-export: 80 van 80 module-items verwerkt, 103 TOC-items, 1 PDF-bijlage met 4 ingevoegde bronpagina's, 216 uiteindelijke pagina's en 108 geldige interne links zonder ongeldige links of dubbele footers.
@@ -49,7 +50,10 @@ Geaccepteerd op 1 december 2026. De centrale API-laag beperkt bearer-authenticat
 ### 18j.8b — HTML-sanitization, veilige logs en browserisolatie (AFGEROND EN GEACCEPTEERD)
 Geaccepteerd op 1 december 2026. Canvas-HTML wordt vóór en na afbeeldingstransformatie uniform opgeschoond; gevaarlijke tags, attributen, protocollen, URL-credentials en signed/verifier-parameters worden verwijderd. Ruwe HTML en query-URL's worden niet meer gelogd, browserrequests zijn geblokkeerd en pagina-JavaScript is uitgeschakeld. Gerichte aanvalstests, renderertests, typecheck en volledige export zijn geslaagd: 80 van 80 module-items, 103 TOC-items, 216 pagina's en 211 geldige interne links.
 
-Openstaand binnen 18j.8: downloadlaag en MIME/signaturen verder centraliseren en foutscenario's testen; publicatiestatus/autorisatiebeleid vastleggen. Gekozen foutbeleid: veilige fallback met expliciete waarschuwing en statistiek — afbeelding wordt placeholder, ongeldige of niet-downloadbare PDF wordt gewone stabiele Canvas-verwijzing; geen stil dataverlies.
+### 18j.8c — Veilige downloads, MIME/signaturen en fallback (AFGEROND EN GEACCEPTEERD)
+Geaccepteerd op 4 december 2026. Afbeeldingen en PDF's gebruiken dezelfde begrensde streamingdownloader met MIME-/signatuurcontrole, gecontroleerde redirects en bearer-token uitsluitend naar de Canvas-origin. Niet-beschikbare afbeeldingen krijgen een placeholder; ongeldige of niet-downloadbare PDF's krijgen een stabiele Canvas-verwijzing, met expliciete waarschuwingen en aparte fallbacktellers. 32 lokale controles, gerichte typecheck, downloader-/renderer-/bijlageregressies en de volledige export zijn geslaagd: 80 van 80 module-items, 103 TOC-items, 216 pagina's, 211 geldige interne links en nul afbeeldings-/PDF-fallbacks in de acceptatie-export. Signatuurcontrole is geen malwarecontrole.
+
+Openstaand binnen 18j.8: publicatiestatus/autorisatiebeleid vastleggen. Gekozen foutbeleid: veilige fallback met expliciete waarschuwing en statistiek — afbeelding wordt placeholder, ongeldige of niet-downloadbare PDF wordt gewone stabiele Canvas-verwijzing; geen stil dataverlies.
 
 ## 18k — Volledige acceptatietest
 Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één andere geautoriseerde cursus indien beschikbaar. Test lege modules, lange titels, ontbrekende content, meerdere bijlagen, verschillende publicatiestatussen en grote cursussen. Controleer PDF-visueel, TOC-links, nummering, statistieken, bestandsgrootte, runtime en foutmeldingen. Documenteer resultaten, beperkingen en releasebesluit. Quiz en ExternalTool zijn nog niet getest in huidige cursus; toekomstige ondersteuning bij voorkeur veilige Canvas-link, geen quizvragen/antwoorden of externe toolinhoud exporteren zonder apart besluit.
@@ -58,4 +62,4 @@ Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één a
 Na stabiele exportengine: scheid CLI/testharnas van herbruikbare exportservice; ontwerp LTI 1.3 OIDC-login, launch JWT-validatie (issuer, audience, nonce, state, deployment, expiry), JWKS/keybeheer, sessies en rolcontrole. REST API-toegang afzonderlijk via goedgekeurde OAuth/scopes; geen persoonlijke token. Bepaal publicatie-/rechtenbeleid, exportinstellingen, opslag/retentie, job queue, limieten, observability, toegankelijkheid, beheer en hosting (Proxmox is eerder genoemd als mogelijkheid, niet vastgesteld). Stem af met functioneel beheer, informatiebeveiliging en Canvas-beheerder. Geen productie-uitrol zonder toestemming en acceptatie.
 
 ## Startprompt voor OpenCode
-Lees AGENTS.md, PROJECT_CONTEXT.md en ROADMAP.md. Inspecteer de actuele lokale repository en bestaande tests. We hebben 18j.8b geaccepteerd; 18j.8 is nog niet volledig afgerond. Start uitsluitend na expliciete opdracht met de volgende afgebakende beveiligingseenheid. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.
+Lees AGENTS.md, PROJECT_CONTEXT.md en ROADMAP.md. Inspecteer de actuele lokale repository en bestaande tests. We hebben 18j.8c geaccepteerd; 18j.8 is nog niet volledig afgerond. Start uitsluitend na expliciete opdracht met de volgende afgebakende beveiligingseenheid. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.

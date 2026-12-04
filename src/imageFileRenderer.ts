@@ -6,7 +6,8 @@ import {
 } from "./canvasFiles.js";
 
 import {
-  embedCanvasImages
+  embedCanvasImages,
+  type CanvasImageOptions
 } from "./canvasImages.js";
 
 function escapeHtml(text: string): string {
@@ -27,7 +28,8 @@ export async function renderImageFile(
   file: CanvasFile,
   baseUrl: string,
   token: string,
-  courseId: string | number
+  courseId: string | number,
+  options: CanvasImageOptions = {}
 ): Promise<string> {
 
   const allowedMimeTypes = [
@@ -75,14 +77,9 @@ export async function renderImageFile(
   const embeddedImage = await embedCanvasImages(
     imageHtml,
     baseUrl,
-    token
+    token,
+    options
   );
-
-  if (!/src=["']data:image\/(?:jpeg|png|gif|webp);base64,/i.test(embeddedImage)) {
-    throw new Error(
-      `Afbeelding kon niet worden ingesloten: ${file.display_name}`
-    );
-  }
 
   return `
     <section class="image-file">

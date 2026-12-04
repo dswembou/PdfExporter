@@ -3,6 +3,7 @@ import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { embedCanvasImages } from "./canvasImages.js";
+import { loadPdfAppendix } from "./pdfAppendixLoader.js";
 import { createCanvasApiClient } from "./canvasApiClient.js";
 import {
   containsSensitiveUrlParameters,
@@ -27,10 +28,6 @@ import {
 import { getCanvasFile, classifyCanvasFile } from "./canvasFiles.js";
 import { renderImageFile, imageFileStyles } from "./imageFileRenderer.js";
 import { renderFileReference, fileReferenceStyles } from "./fileReferenceRenderer.js";
-import {
-  downloadCanvasFile,
-  hasPdfSignature
-} from "./canvasFileDownloader.js";
 import { analyzePdf } from "./pdfAnalyzer.js";
 import {
   createPdfAppendix,
@@ -109,7 +106,6 @@ interface PendingPdfAppendix {
   tocIndex: number;
 }
 
-const MAX_APPENDIX_PAGES = 200;
 
 const baseUrl = process.env.CANVAS_BASE_URL;
 const token = process.env.CANVAS_API_TOKEN;
@@ -268,6 +264,11 @@ async function main() {
     let totalFileReferences = 0;
     let totalPdfAppendixFiles = 0;
     let totalPdfAppendixPages = 0;
+    let imageFallbacks = 0;
+    let pdfFallbacks = 0;
+    const imageOptions = {
+      onFallback: () => { imageFallbacks++; }
+    };
     let totalModuleItems = 0;
     let totalSkippedItems = 0;
     const pendingPdfAppendices: PendingPdfAppendix[] = [];
@@ -358,7 +359,8 @@ async function main() {
           const embeddedContent = await embedCanvasImages(
             sanitizedContent,
             baseUrl!,
-            token!
+            token!,
+            imageOptions
           );
 
           const safeContent =
@@ -411,7 +413,8 @@ async function main() {
           const embeddedContent = await embedCanvasImages(
             sanitizedContent,
             baseUrl!,
-            token!
+            token!,
+            imageOptions
           );
 
           const safeContent =
@@ -455,7 +458,9 @@ async function main() {
             htmlSanitizer.sanitizeBeforeEmbedding(
               discussion.message ?? ""
             );
-          const embeddedContent = await embedCanvasImages(sanitizedContent, baseUrl!, token!);
+          const embeddedContent = await embedCanvasImages(
+            sanitizedContent, baseUrl!, token!, imageOptions
+          );
           const safeContent =
             htmlSanitizer.sanitizeAfterEmbedding(
               embeddedContent
@@ -542,7 +547,7 @@ async function main() {
         else if (item.type === "File" && item.content_id) {
           const file = await getCanvasFile(baseUrl!, token!, courseId!, item.content_id);
           const category = classifyCanvasFile(file);
-          const mime = file["content-type"].toLowerCase().split(";")[0].trim();
+          const mime = (file["content-type"] ?? "").toLowerCase().split(";")[0].trim();
           const canEmbed = category === "image" &&
             ["image/jpeg", "image/png", "image/gif", "image/webp"].includes(mime) &&
             file.size <= 10 * 1024 * 1024;
@@ -551,19 +556,8 @@ async function main() {
 
           if (category === "pdf") {
             try {
-              const bytes = await downloadCanvasFile(file, baseUrl!, token!);
-
-              if (!hasPdfSignature(bytes)) {
-                throw new Error("PDF-signatuur ontbreekt.");
-              }
-
-              const analysis = await analyzePdf(bytes);
-
-              if (analysis.pageCount > MAX_APPENDIX_PAGES) {
-                throw new Error(
-                  `PDF overschrijdt de limiet van ${MAX_APPENDIX_PAGES} pagina's.`
-                );
-              }
+              const { bytes, analysis } =
+                await loadPdfAppendix(file, baseUrl!, token!);
 
               const appendix = createPdfAppendix(
                 pendingPdfAppendices.length + 1,
@@ -582,21 +576,27 @@ async function main() {
                 bytes,
                 tocIndex: -1
               });
-            } catch (error) {
-              const message = error instanceof Error
-                ? error.message
-                : String(error);
-
-              throw new Error(
-                `PDF-bijlage "${file.display_name}" kan niet worden opgenomen: ${message}`
-              );
+            } catch {
+              console.warn("PDF niet ingesloten; stabiele Canvas-verwijzing gebruikt.");
+              pdfFallbacks++;
+              totalFileReferences++;
+              label = "Bestand";
+              fileHtml = "<p>PDF niet beschikbaar als bijlage; open het bestand in Canvas.</p>" +
+                renderFileReference(file, baseUrl!, courseId!);
             }
           } else if (canEmbed) {
-            fileHtml = await renderImageFile(file, baseUrl!, token!, courseId!);
+            fileHtml = await renderImageFile(
+              file, baseUrl!, token!, courseId!, imageOptions
+            );
             label = "Afbeelding";
             totalImageFiles++;
           } else {
-            fileHtml = renderFileReference(file, baseUrl!, courseId!);
+            if (category === "image") {
+              imageOptions.onFallback();
+              console.warn("Afbeelding niet ingesloten; placeholder en Canvas-verwijzing gebruikt.");
+            }
+            fileHtml = (category === "image" ? "<p>[Afbeelding niet beschikbaar]</p>" : "") +
+              renderFileReference(file, baseUrl!, courseId!);
             label = "Bestand";
             totalFileReferences++;
           }
@@ -1038,6 +1038,8 @@ async function main() {
       console.log(`Beoordeelde discussies verwerkt: ${totalGradedDiscussions}`);
       console.log(`PDF-bijlagen opgenomen: ${pendingPdfAppendices.length}`);
       console.log(`Ingevoegde bronpagina's: ${totalPdfAppendixPages}`);
+      console.log(`Afbeeldingsfallbacks: ${imageFallbacks}`);
+      console.log(`PDF-fallbacks: ${pdfFallbacks}`);
       console.log(`Oorspronkelijke PDF-pagina's: ${merged.originalPageCount}`);
       console.log(`Uiteindelijke PDF-pagina's: ${merged.totalPageCount}`);
       console.log(`Geldige interne links: ${linkValidation.validLinks}`);
