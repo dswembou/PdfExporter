@@ -95,7 +95,7 @@ async function fetchAll<T>(apiPath: string): Promise<T[]> {
   let nextUrl: string | null = firstUrl.toString();
 
   while (nextUrl) {
-    const response = await fetch(nextUrl, {
+    const response: Response = await fetch(nextUrl, {
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/json"

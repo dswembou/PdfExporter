@@ -17,14 +17,16 @@ if (!baseUrl || !token || !courseId) {
   throw new Error("Canvas-configuratie ontbreekt.");
 }
 
+const modulesUrl =
+  `${baseUrl.replace(/\/+$/, "")}/api/v1/courses/${courseId}/modules?per_page=100`;
+
 async function getModules(): Promise<CanvasModule[]> {
   const modules: CanvasModule[] = [];
 
-  let nextUrl: string | null =
-    `${baseUrl.replace(/\/+$/, "")}/api/v1/courses/${courseId}/modules?per_page=100`;
+  let nextUrl: string | null = modulesUrl;
 
   while (nextUrl) {
-    const response = await fetch(nextUrl, {
+    const response: Response = await fetch(nextUrl, {
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/json"

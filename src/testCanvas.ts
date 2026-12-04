@@ -11,12 +11,12 @@ if (!baseUrl || !token || !courseId) {
   );
 }
 
-async function testCanvasConnection() {
-  const url = new URL(
-    `/api/v1/courses/${encodeURIComponent(courseId)}`,
-    baseUrl.replace(/\/+$/, "") + "/"
-  );
+const url = new URL(
+  `/api/v1/courses/${encodeURIComponent(courseId)}`,
+  baseUrl.replace(/\/+$/, "") + "/"
+);
 
+async function testCanvasConnection() {
   console.log("Verbinding maken met Canvas...");
 
   const response = await fetch(url, {

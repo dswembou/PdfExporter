@@ -1,6 +1,6 @@
 # Roadmap — Canvas PDF Exporter
 
-Status overdracht: 4 december 2026. Gebruiker heeft de exports van 18k expliciet goedgekeurd voor het lokale prototype, met de vastgelegde beperkingen; geen productiegoedkeuring. 18j.8 is nog niet volledig afgerond. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
+Status overdracht: 4 december 2026. Gebruiker heeft de exports van 18k en de daaropvolgende typecheck-/ESM-correctie expliciet geaccepteerd. Algemene typecheck en build slagen; geen productiegoedkeuring. 18j.8 is nog niet volledig afgerond. Lokale repository is leidend. Werk volgens AGENTS.md, één stap tegelijk.
 
 ## Afgerond
 - [x] 18j.1 Back-up en inventarisatie
@@ -14,6 +14,7 @@ Status overdracht: 4 december 2026. Gebruiker heeft de exports van 18k expliciet
 - [x] 18j.8b HTML-sanitization, veilige logs en browserisolatie
 - [x] 18j.8c Veilige downloads, MIME/signaturen en fallback
 - [x] 18k Acceptatie-exports lokaal prototype (met vastgelegde beperkingen)
+- [x] Vervolg op 18k: algemene typecheck en ESM-moduleconfiguratie
 
 ## 18j.6 — PDF-bijlagen (AFGEROND EN GEACCEPTEERD)
 Geaccepteerd op 1 december 2026. Acceptatie-export: 80 van 80 module-items verwerkt, 103 TOC-items, 1 PDF-bijlage met 4 ingevoegde bronpagina's, 216 uiteindelijke pagina's en 108 geldige interne links zonder ongeldige links of dubbele footers.
@@ -61,8 +62,11 @@ Exports expliciet goedgekeurd op 4 december 2026. Cursus 654: 216 pagina's, 103 
 
 Herhaal alle geaccepteerde functionaliteit op huidige cursus en minimaal één andere geautoriseerde cursus indien beschikbaar. Test lege modules, lange titels, ontbrekende content, meerdere bijlagen, verschillende publicatiestatussen en grote cursussen. Controleer PDF-visueel, TOC-links, nummering, statistieken, bestandsgrootte, runtime en foutmeldingen. Documenteer resultaten, beperkingen en releasebesluit. Quiz en ExternalTool zijn nog niet getest in huidige cursus; toekomstige ondersteuning bij voorkeur veilige Canvas-link, geen quizvragen/antwoorden of externe toolinhoud exporteren zonder apart besluit.
 
+## Vervolg op 18k — Typecheck en moduleconfiguratie (AFGEROND EN GEACCEPTEERD)
+Geaccepteerd op 4 december 2026. De 26 eerdere compilerfouten zijn opgelost met een consistente ESM-/NodeNext-configuratie en kleine typecorrecties in historische tests. Geen bestanden uitgesloten of strikte controles versoepeld. `npm.cmd run typecheck` en `npm.cmd run build` slagen; `noEmitOnError` voorkomt nieuwe compileruitvoer bij fouten. Negen tests via tsx en zeven gebouwde tests slagen. Volledige gebouwde export: 216 pagina's, 103 TOC-items, 211 geldige interne links, alle 216 definitieve footers correct en nul fallbacks. Zie `MODULE_CONFIGURATION.md`. Hiermee is de typecheckbevinding uit het historische 18k-rapport gesloten; publicatiestatus/autorisatie en layoutpunten blijven open.
+
 ## Toekomstige fase — LTI 1.3 en productie
 Na stabiele exportengine: scheid CLI/testharnas van herbruikbare exportservice; ontwerp LTI 1.3 OIDC-login, launch JWT-validatie (issuer, audience, nonce, state, deployment, expiry), JWKS/keybeheer, sessies en rolcontrole. REST API-toegang afzonderlijk via goedgekeurde OAuth/scopes; geen persoonlijke token. Bepaal publicatie-/rechtenbeleid, exportinstellingen, opslag/retentie, job queue, limieten, observability, toegankelijkheid, beheer en hosting (Proxmox is eerder genoemd als mogelijkheid, niet vastgesteld). Stem af met functioneel beheer, informatiebeveiliging en Canvas-beheerder. Geen productie-uitrol zonder toestemming en acceptatie.
 
 ## Startprompt voor OpenCode
-Lees AGENTS.md, PROJECT_CONTEXT.md, ROADMAP.md en ACCEPTANCE_18k.md. Inspecteer de actuele lokale repository en bestaande tests. De exports van 18k zijn goedgekeurd voor het lokale prototype met vastgelegde beperkingen; 18j.8 is nog niet volledig afgerond en productie is niet goedgekeurd. Start uitsluitend na expliciete opdracht met een volgende afgebakende stap. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.
+Lees AGENTS.md, PROJECT_CONTEXT.md, ROADMAP.md, ACCEPTANCE_18k.md en MODULE_CONFIGURATION.md. Inspecteer de actuele lokale repository en bestaande tests. De exports van 18k en de typecheck-/ESM-correctie zijn geaccepteerd; algemene typecheck en build slagen. 18j.8 is nog niet volledig afgerond en productie is niet goedgekeurd. Start uitsluitend na expliciete opdracht met een volgende afgebakende stap. Behoud alle werkende functies. Geef eerst een kort plan en controleer de bestaande interfaces; voer daarna de wijziging en tests uit. Rapporteer resultaten en wacht op mijn expliciete acceptatie voordat je verdergaat.
